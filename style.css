@@ -1241,8 +1241,9 @@ footer {
 }
 
 .heroShop--news .heroShop-image {
-  background-image: url("assets/aktualnosci-winiarnia-swiatlo.webp");
-  background-position: center 20%;
+  background-image: url("https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=1920"),
+    url("assets/aktualnosci-winiarnia-swiatlo.webp");
+  background-position: center, center 20%;
 }
 
 .heroShop--news::after {
@@ -1260,8 +1261,9 @@ footer {
   }
 
   .heroShop--news .heroShop-image {
-    background-image: url("assets/aktualnosci-winiarnia-swiatlo-mobile.webp");
-    background-position: center 65%;
+    background-image: url("https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=960"),
+      url("assets/aktualnosci-winiarnia-swiatlo-mobile.webp");
+    background-position: center, center 65%;
   }
 }
 
