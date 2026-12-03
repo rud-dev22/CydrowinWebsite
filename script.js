@@ -93,6 +93,9 @@ function updatePageHeroTitleSize() {
 
         const heroRect = element.getBoundingClientRect();
         const titleStyle = window.getComputedStyle(title);
+        // Article headings wrap naturally; only fit the single-line page titles.
+        if (titleStyle.whiteSpace !== "nowrap") return;
+
         const rootFontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
         const maxSize = parseFloat(titleStyle.fontSize);
         const minSize = Math.max(12, rootFontSize);
@@ -440,7 +443,9 @@ document.addEventListener('DOMContentLoaded', function () {
 // counter
 
 const numberOfProducts = document.querySelector("input.number");
-numberOfProducts.value = 1;
+if (numberOfProducts) {
+    numberOfProducts.value = 1;
+}
 
 function increment() {
     numberOfProducts.value = Number(numberOfProducts.value) + 1;
