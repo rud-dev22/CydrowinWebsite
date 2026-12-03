@@ -1391,6 +1391,7 @@ footer {
 }
 
 .article-page a:focus-visible,
+.news-card__media:focus-visible,
 .news-card__button:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 5px;
