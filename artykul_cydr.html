@@ -17,11 +17,16 @@
         <div class="container header-inner">
             <div class="brand">
                 <a href="index.html">
-                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75" style="padding-inline: 2rem">
+                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75">
                 </a>
             </div>
 
-            <nav id="main-nav">
+            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+                aria-label="Otwórz menu">
+                <span class="nav-toggle__icon" aria-hidden="true"></span>
+            </button>
+
+            <nav id="main-nav" aria-label="Nawigacja główna">
                 <ul>
                     <li><a href="sklep.html">SKLEP</a></li>
                     <li><a href="aktualnosci.html">AKTUALNOŚCI</a></li>
@@ -45,7 +50,7 @@
                 style="--article-image: url('assets/articles/jablka.jpg'); --article-image-mobile: url('assets/articles/jablka-mobile.jpg');">
                 <div class="heroShop-image" aria-hidden="true"></div>
                 <div class="article-hero__content">
-                    <p class="article-hero__category">Z jabłek • O cydrze</p>
+                    <p class="article-hero__category">Polskie owoce • Jabłko</p>
                     <h1 id="article-title">Cydr — najzdrowszy alkohol</h1>
                 </div>
             </section>
@@ -53,27 +58,25 @@
             <div class="article-content">
                 <div class="article-content__inner">
                     <div class="article-meta">
-                        <a href="aktualnosci.html">Wszystkie aktualności</a>
                         <time datetime="2021-09-28">28 września 2021</time>
                     </div>
                     <div class="article-copy">
-                    <p class="article-lead">Cydr potrafi zaskoczyć tych, którzy znają go wyłącznie jako bardzo słodki napój ze sklepowej półki. Jego smak zaczyna się od jabłek, a ostateczny charakter zależy od sposobu pracy z owocem.</p>
+                    <p class="article-lead">Cydr potrafi zaskoczyć tych, którzy znają go wyłącznie jako bardzo słodki napój ze sklepowej półki. Jego smak zaczyna się od jabłek, a&nbsp;ostateczny charakter zależy od sposobu pracy z&nbsp;owocem.</p>
 
                     <h2>Wszystko zaczyna się od jabłka</h2>
-                    <p>Do naszej produkcji wybieramy dojrzałe owoce, często pochodzące z dziko rosnących jabłoni. Szukamy w nich aromatu i równowagi między słodyczą a kwasowością. To właśnie te cechy pozwalają tworzyć cydr, do którego chce się wracać dla smaku.</p>
-                    <p>Cydr może być klarowny albo naturalnie mętny. Wygląd jest związany z metodą produkcji i stanowi część jego różnorodności. Także poszczególne partie mogą pokazywać inne oblicze jabłek, z których powstały.</p>
+                    <p>Do naszej produkcji wybieramy dojrzałe owoce, często pochodzące z&nbsp;dziko rosnących jabłoni. Szukamy w&nbsp;nich aromatu i&nbsp;równowagi między słodyczą a&nbsp;kwasowością. To właśnie te cechy pozwalają tworzyć cydr, do którego chce się wracać dla smaku.</p>
+                    <p>Cydr może być klarowny albo naturalnie mętny. Wygląd jest związany z&nbsp;metodą produkcji i&nbsp;stanowi część jego różnorodności. Także poszczególne partie mogą pokazywać inne oblicze jabłek, z&nbsp;których powstały.</p>
 
-                    <h2>Nie tylko w kieliszku</h2>
-                    <p>Jabłkowy charakter cydru daje ciekawe możliwości w kuchni. Jego kwaskowe nuty można wykorzystać przy przygotowywaniu wieprzowiny, cielęciny czy dziczyzny. W słodkich kompozycjach towarzyszą mu natomiast cynamon i wanilia.</p>
-                    <p>Najwięcej radości sprawiają nam bezpośrednie spotkania z osobami odkrywającymi nasz cydr. Rozmowy podczas wydarzeń plenerowych pokazują, jak różne mogą być oczekiwania wobec tego samego owocu — i jak wiele smaków warto jeszcze poznać.</p>
+                    <h2>Nie tylko w&nbsp;kieliszku</h2>
+                    <p>Jabłkowy charakter cydru daje ciekawe możliwości w&nbsp;kuchni. Jego kwaskowe nuty można wykorzystać przy przygotowywaniu wieprzowiny, cielęciny czy dziczyzny. W&nbsp;słodkich kompozycjach towarzyszą mu natomiast cynamon i&nbsp;wanilia.</p>
+                    <p>Najwięcej radości sprawiają nam bezpośrednie spotkania z&nbsp;osobami odkrywającymi nasz cydr. Rozmowy podczas wydarzeń plenerowych pokazują, jak różne mogą być oczekiwania wobec tego samego owocu — i&nbsp;jak wiele smaków warto jeszcze poznać.</p>
 
                     <aside class="article-note" aria-label="Wyjaśnienie tytułu">
-                        <p>Zachowujemy historyczny tytuł publikacji. Nie oznacza on, że cydr jest zdrowy: według <a href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Światowej Organizacji Zdrowia</a> spożywanie alkoholu wiąże się z ryzykiem dla zdrowia, także w niewielkich ilościach.</p>
+                        <p>Zachowujemy historyczny tytuł publikacji. Nie oznacza on, że cydr jest zdrowy: według <a href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Światowej Organizacji Zdrowia</a> spożywanie alkoholu wiąże się z&nbsp;ryzykiem dla zdrowia, także w&nbsp;niewielkich ilościach.</p>
                     </aside>
                     </div>
                     <div class="article-credits">
-                        <p>Na podstawie <a href="https://cydrowin.pl/cydr---najzdrowszy-alkohol">publikacji z archiwum Cydrowin</a>.</p>
-                        <p>Fot. <a href="https://unsplash.com/photos/an-apple-tree-filled-with-lots-of-ripe-fruit-L-CSbQzmyI4">Ally Griffin / Unsplash</a> · <a href="https://unsplash.com/license">Unsplash License</a>. Zmieniono rozmiar i kompresję zdjęcia; kadr i przyciemnienie dopasowano do układu strony.</p>
+                        <p>Fot. <a href="https://unsplash.com/photos/an-apple-tree-filled-with-lots-of-ripe-fruit-L-CSbQzmyI4">Ally Griffin / Unsplash</a> · <a href="https://unsplash.com/license">Unsplash License</a>. </p>
                     </div>
                     <a class="button news-card__button article-back" href="aktualnosci.html">Wróć do aktualności</a>
                 </div>

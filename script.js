@@ -1,3 +1,68 @@
+// Mobile navigation. Keep links visible until the toggle is ready to use.
+const navigationHeader = document.querySelector(".header-inner");
+const navigationToggle = document.querySelector(".nav-toggle");
+const mainNavigation = document.getElementById("main-nav");
+const mobileNavigationQuery = window.matchMedia("(max-width: 1000px)");
+
+if (navigationHeader && navigationToggle && mainNavigation) {
+    function setNavigationOpen(isOpen, restoreFocus = false) {
+        navigationToggle.setAttribute("aria-expanded", String(isOpen));
+        navigationToggle.setAttribute("aria-label", isOpen ? "Zamknij menu" : "Otwórz menu");
+        mainNavigation.classList.toggle("is-open", isOpen);
+
+        if (restoreFocus) navigationToggle.focus();
+        mainNavigation.inert = mobileNavigationQuery.matches && !isOpen;
+    }
+
+    navigationToggle.addEventListener("click", () => {
+        navigationHeader.classList.add("nav-animated");
+        setNavigationOpen(navigationToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    mainNavigation.addEventListener("click", async (event) => {
+        const link = event.target.closest("a");
+        if (!mobileNavigationQuery.matches || !link || event.defaultPrevented
+            || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+            || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+
+        const destination = new URL(link.href);
+        const isSectionLink = destination.hash
+            && destination.href.split("#")[0] === window.location.href.split("#")[0];
+
+        if (isSectionLink) event.preventDefault();
+        setNavigationOpen(false, mainNavigation.contains(document.activeElement));
+
+        if (isSectionLink) {
+            // Scroll only after the header has finished shrinking, so the section aligns correctly.
+            await Promise.allSettled(mainNavigation.getAnimations().map((animation) => animation.finished));
+            window.location.assign(destination.href);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navigationToggle.getAttribute("aria-expanded") === "true") {
+            setNavigationOpen(false, true);
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!navigationHeader.contains(event.target)) setNavigationOpen(false);
+    });
+
+    navigationHeader.addEventListener("focusout", (event) => {
+        if (!navigationHeader.contains(event.relatedTarget)) setNavigationOpen(false);
+    });
+
+    addMediaQueryListener(mobileNavigationQuery, () => {
+        const focusWillBeHidden = mobileNavigationQuery.matches
+            && mainNavigation.contains(document.activeElement);
+        setNavigationOpen(false, focusWillBeHidden);
+    });
+
+    navigationHeader.classList.add("nav-ready");
+    setNavigationOpen(false);
+}
+
 const parallaxDisabledQuery = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );

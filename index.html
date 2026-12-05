@@ -28,11 +28,16 @@
         <div class="container header-inner">
             <div class="brand">
                 <a href="index.html">
-                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75" style="padding-inline: 2rem">
+                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75">
                 </a>
             </div>
 
-            <nav id="main-nav">
+            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+                aria-label="Otwórz menu">
+                <span class="nav-toggle__icon" aria-hidden="true"></span>
+            </button>
+
+            <nav id="main-nav" aria-label="Nawigacja główna">
                 <ul>
                     <li><a href="sklep.html">SKLEP</a></li>
                     <li><a href="#aktualnosci">AKTUALNOŚCI</a></li>

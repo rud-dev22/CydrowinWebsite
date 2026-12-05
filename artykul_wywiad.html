@@ -17,11 +17,16 @@
         <div class="container header-inner">
             <div class="brand">
                 <a href="index.html">
-                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75" style="padding-inline: 2rem">
+                    <img src="assets/logo-kolor.png" alt="Logo Cydrowin" height="75">
                 </a>
             </div>
 
-            <nav id="main-nav">
+            <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+                aria-label="Otwórz menu">
+                <span class="nav-toggle__icon" aria-hidden="true"></span>
+            </button>
+
+            <nav id="main-nav" aria-label="Nawigacja główna">
                 <ul>
                     <li><a href="sklep.html">SKLEP</a></li>
                     <li><a href="aktualnosci.html">AKTUALNOŚCI</a></li>
@@ -42,34 +47,29 @@
     <main>
         <article aria-labelledby="article-title">
             <section class="heroShop heroShop--article" aria-labelledby="article-title"
-                style="--article-image: url('assets/articles/winiarnia.jpg'); --article-image-mobile: url('assets/articles/winiarnia-mobile.jpg');">
+                style="--article-image: url('assets/szef2.jpg'); --article-image-mobile: url('assets/szef2.jpg');">
                 <div class="heroShop-image" aria-hidden="true"></div>
                 <div class="article-hero__content">
-                    <p class="article-hero__category">Ludzie i pasja • W prasie</p>
-                    <h1 id="article-title">Wywiad udzielony w prasie „Aktualności Złotowskie”</h1>
+                    <p class="article-hero__category">Ludzie i&nbsp;pasja • W&nbsp;prasie</p>
+                    <h1 id="article-title">Wywiad udzielony w&nbsp;prasie „Aktualności Złotowskie”</h1>
                 </div>
             </section>
 
             <div class="article-content">
                 <div class="article-content__inner">
                     <div class="article-meta">
-                        <a href="aktualnosci.html">Wszystkie aktualności</a>
                         <time datetime="2021-01-13">13 stycznia 2021</time>
                     </div>
                     <div class="article-copy">
-                    <p class="article-lead">Za Cydrowin stoi historia pasji, doświadczenia zdobywanego za granicą i powrotu do domu. W publikacji ze stycznia 2021 roku lokalna prasa przedstawiła początki winiarni Pawła Rudnika w Jastrowiu.</p>
+                    <p class="article-lead">Za Cydrowin stoi historia pasji, doświadczenia zdobywanego za granicą i&nbsp;powrotu do domu. W&nbsp;publikacji ze stycznia 2021 roku lokalna prasa przedstawiła początki winiarni Pawła Rudnika w&nbsp;Jastrowiu.</p>
 
                     <h2>Od nauki do własnej winiarni</h2>
-                    <p>Paweł przez lata pracował w rodzinnej winnicy w południowych Niemczech. Poznawał kolejne etapy produkcji: od pielęgnacji winorośli po pracę przy winie. Obserwował rozwój przedsiębiorstwa i zdobywał doświadczenie, które później wykorzystał we własnej działalności.</p>
-                    <p>Za decyzją o powrocie stała przede wszystkim tęsknota za rodziną i życiem w Polsce. Starania o uruchomienie produkcji rozpoczął w sierpniu 2019 roku. Odbiór banderol w grudniu 2020 roku zamknął ważny etap przygotowań, obejmujących formalności i dostosowanie pomieszczeń.</p>
+                    <p>Paweł przez lata pracował w&nbsp;rodzinnej winnicy w&nbsp;południowych Niemczech. Poznawał kolejne etapy produkcji: od pielęgnacji winorośli po pracę przy winie. Obserwował rozwój przedsiębiorstwa i&nbsp;zdobywał doświadczenie, które później wykorzystał we własnej działalności.</p>
+                    <p>Za decyzją o&nbsp;powrocie stała przede wszystkim tęsknota za rodziną i&nbsp;życiem w&nbsp;Polsce. Starania o&nbsp;uruchomienie produkcji rozpoczął w&nbsp;sierpniu 2019 roku. Odbiór banderol w&nbsp;grudniu 2020 roku zamknął ważny etap przygotowań, obejmujących formalności i&nbsp;dostosowanie pomieszczeń.</p>
 
                     <h2>Polskie owoce, własna droga</h2>
-                    <p>W Jastrowiu postawił na wina z owoców innych niż winogrona. Sięgał między innymi po jabłka, porzeczki i aronię, a do dosładzania wykorzystywał miód z lokalnych pasiek. Podkreślał znaczenie momentu zbioru, prowadzenia fermentacji i badań laboratoryjnych.</p>
-                    <p>Pierwsze serie liczyły po kilkaset butelek. Opinie klientów pomagały wyznaczać dalszy kierunek, a rodzina wspierała codzienną pracę, także przy butelkowaniu i etykietowaniu. Tak powstawał własny rozdział winiarskiej historii — budowany cierpliwie, od niewielkiej skali.</p>
-                    </div>
-                    <div class="article-credits">
-                        <p>Na podstawie <a href="https://cydrowin.pl/wywiad-udzielony-w-prasie-aktualnosci-zlotowskie">publikacji z archiwum Cydrowin</a>.</p>
-                        <p>Fot. <a href="https://commons.wikimedia.org/wiki/File:Wine_cellar.jpg">Che / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Zdjęcie ilustracyjne piwnicy winnej w Chvalovicach. Zmieniono rozmiar i kompresję zdjęcia; kadr i przyciemnienie dopasowano do układu strony.</p>
+                    <p>W&nbsp;Jastrowiu postawił na wina z&nbsp;owoców innych niż winogrona. Sięgał między innymi po jabłka, porzeczki i&nbsp;aronię, a&nbsp;do dosładzania wykorzystywał miód z&nbsp;lokalnych pasiek. Podkreślał znaczenie momentu zbioru, prowadzenia fermentacji i&nbsp;badań laboratoryjnych.</p>
+                    <p>Pierwsze serie liczyły po kilkaset butelek. Opinie klientów pomagały wyznaczać dalszy kierunek, a&nbsp;rodzina wspierała codzienną pracę, także przy butelkowaniu i&nbsp;etykietowaniu. Tak powstawał własny rozdział winiarskiej historii — budowany cierpliwie, od niewielkiej skali.</p>
                     </div>
                     <a class="button news-card__button article-back" href="aktualnosci.html">Wróć do aktualności</a>
                 </div>
