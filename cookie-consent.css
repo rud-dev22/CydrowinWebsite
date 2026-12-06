@@ -12,7 +12,7 @@
 
 .cookie-launcher {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
+  bottom: max(16px, env(safe-area-inset-bottom));
   left: max(16px, env(safe-area-inset-left));
   z-index: 20;
   display: grid;
@@ -47,16 +47,17 @@
 }
 
 .cookie-banner {
+  --cookie-banner-bottom: calc(64px + max(16px, env(safe-area-inset-bottom)));
   position: fixed;
   z-index: 15;
-  inset: auto 16px max(16px, env(safe-area-inset-bottom));
+  inset: auto 16px var(--cookie-banner-bottom);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.9fr);
   align-items: center;
   gap: 1.5rem;
   width: calc(100% - 32px);
   max-width: 1100px;
-  max-height: calc(100dvh - 6rem);
+  max-height: calc(100dvh - var(--cookie-banner-bottom) - max(16px, env(safe-area-inset-top)));
   margin-inline: auto;
   padding: 1.5rem;
   border: 1px solid var(--accent);
@@ -318,6 +319,11 @@ html.cookie-settings-open,
   margin: 0.75rem 0 0;
 }
 
+.cookie-details__content {
+  display: flow-root;
+  overflow: hidden;
+}
+
 .cookie-settings a {
   color: var(--brand);
   text-decoration: underline;
@@ -405,27 +411,12 @@ html.cookie-settings-open,
 .cookie-launcher[hidden],
 .cookie-status[hidden],
 .cookie-map-placeholder[hidden],
+.cookie-map-placeholder [hidden],
 .map iframe[hidden] {
   display: none;
 }
 
-/* Reserve space for the fixed launcher without moving the navigation controls. */
-@media (min-width: 1001px) and (max-width: 1230px) {
-  .header-inner .brand img {
-    padding-inline-start: 80px;
-  }
-}
-
 @media (max-width: 1000px) {
-  .header-inner {
-    padding-inline-start: 80px;
-  }
-
-  .header-inner::before,
-  .header-inner #main-nav {
-    margin-inline-start: -80px;
-  }
-
   .cookie-banner {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -443,16 +434,6 @@ html.cookie-settings-open,
 }
 
 @media (max-width: 480px) {
-  .header-inner {
-    column-gap: 8px;
-    padding-inline-end: 16px;
-  }
-
-  .header-inner::before,
-  .header-inner #main-nav {
-    margin-inline-end: -16px;
-  }
-
   .cookie-banner {
     padding: 1.125rem;
   }

@@ -91,7 +91,7 @@ html.age-check-required,
 
 .age-gate__logo {
   display: block;
-  width: min(13rem, 80%);
+  width: min(10rem, 80%);
   height: auto;
   margin: 0 auto 2rem;
 }
@@ -102,7 +102,7 @@ html.age-check-required,
   width: 3.75rem;
   height: 3.75rem;
   margin: 0 auto 1.5rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--brandLgt);
   border-radius: 50%;
   color: var(--brand);
   font-size: 1.25rem;
@@ -1647,6 +1647,242 @@ footer {
   .heroShop--news .heroShop-image {
     background-image: url("assets/news-hero-mobile.jpg");
     background-position: center;
+  }
+}
+
+/* Polityka prywatności i regulamin */
+
+.heroShop--privacy,
+.heroShop--terms {
+  --hero-title-size: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.heroShop--privacy .heroShop-image {
+  background-image: url("assets/privacy-hero-desktop.jpg");
+  background-position: center 34%;
+}
+
+.heroShop--privacy::after {
+  background: linear-gradient(to bottom, rgb(27 19 16 / 25%), rgb(27 19 16 / 35%) 58%, var(--bg) 100%);
+}
+
+.heroShop--privacy h1,
+.heroShop--terms h1 {
+  line-height: 1.15;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.privacy-content,
+.terms-content {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.privacy-content__inner,
+.terms-content__inner {
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.privacy-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.privacy-list li {
+  padding-left: 0.65rem;
+}
+
+.privacy-list li + li {
+  margin-top: 1.5rem;
+}
+
+.privacy-list li::marker {
+  color: var(--brand);
+}
+
+.privacy-content a,
+.terms-content a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page a:focus-visible,
+.terms-page a:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 5px;
+}
+
+.privacy-photo-credit,
+.terms-photo-credit {
+  margin: 3rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ded6cd;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .heroShop--privacy,
+  .heroShop--terms {
+    --hero-parallax-bleed: 48px;
+  }
+
+  .heroShop--privacy .heroShop-image {
+    background-image: url("assets/privacy-hero-mobile.jpg");
+    background-position: 35% 34%;
+  }
+}
+
+@media (max-width: 600px) {
+  .privacy-list {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+/* Regulamin sklepu */
+
+.heroShop--terms .heroShop-image {
+  background-image: url("assets/terms-hero-desktop.jpg");
+  background-position: center 45%;
+}
+
+.heroShop--terms::after {
+  background: linear-gradient(to bottom, rgb(27 19 16 / 35%), rgb(27 19 16 / 48%) 58%, var(--bg) 100%);
+}
+
+.terms-content {
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.terms-content p {
+  margin: 0 0 1rem;
+}
+
+.terms-content address {
+  margin-block: 1rem;
+  font-style: normal;
+}
+
+.terms-intro strong {
+  color: var(--brand);
+}
+
+.terms-content h2 {
+  margin: 0 0 1.5rem;
+  color: var(--brand);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.35;
+  scroll-margin-top: 2rem;
+}
+
+.terms-toc {
+  margin-block: 3rem;
+  padding-block: 2rem;
+  border-block: 1px solid #ded6cd;
+}
+
+.terms-toc h2 {
+  font-size: 1.25rem;
+}
+
+.terms-toc ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.terms-toc a {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+.terms-section + .terms-section {
+  margin-top: 3.5rem;
+}
+
+.terms-definitions {
+  margin: 0;
+}
+
+.terms-definitions dt {
+  font-weight: 700;
+}
+
+.terms-definitions dd {
+  margin: 0.25rem 0 1.5rem;
+}
+
+.terms-section ol,
+.terms-section ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.terms-section li {
+  padding-left: 0.5rem;
+}
+
+.terms-section li + li {
+  margin-top: 1.25rem;
+}
+
+.terms-section li::marker {
+  color: var(--brand);
+}
+
+.terms-section li li + li {
+  margin-top: 0.5rem;
+}
+
+.terms-section li > :last-child {
+  margin-bottom: 0;
+}
+
+.terms-back {
+  display: inline-block;
+  margin-top: 3rem;
+}
+
+.terms-content .terms-photo-credit {
+  margin-top: 3rem;
+}
+
+@media (max-width: 900px) {
+  .heroShop--terms .heroShop-image {
+    background-image: url("assets/terms-hero-mobile.jpg");
+    background-position: center 45%;
+  }
+}
+
+@media (max-width: 600px) {
+  .terms-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .terms-toc ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .terms-section li {
+    padding-left: 0.25rem;
   }
 }
 

@@ -1,0 +1,20 @@
+Fotografia hero strony regulaminu sklepu
+
+Autor: Kelly Sikkema
+Opis autora: Blank notebook and pen on a wooden bench
+Strona źródłowa: https://unsplash.com/photos/white-printer-paper-on-brown-wooden-table-9OGNpJPVMZ8
+Licencja: https://unsplash.com/license
+Bezpłatne wykorzystanie komercyjne dozwolone na warunkach Unsplash License.
+
+Źródło podaje publikację 2 września 2020 r. i aparat NIKON D500.
+Jest to fotografia wykonana aparatem, nie obraz wygenerowany przez AI.
+Źródło i licencję sprawdzono 6 grudnia 2026 r.
+
+terms-hero-desktop.jpg:
+https://images.unsplash.com/photo-1599008633840-052c7f756385?auto=format&fit=crop&fm=jpg&q=85&w=1920
+
+terms-hero-mobile.jpg:
+https://images.unsplash.com/photo-1599008633840-052c7f756385?auto=format&fit=crop&fm=jpg&q=80&w=960
+
+Warianty pobrano w rozdzielczościach 1920 i 960 px, z kompresją JPEG.
+Kadrowanie i przyciemnienie tła wykonuje CSS. Pliki są serwowane lokalnie.

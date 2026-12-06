@@ -26,6 +26,11 @@
         } catch {
             // Invalid or outdated preferences never enable optional services.
         }
+        try {
+            window.localStorage.removeItem(storageKey);
+        } catch {
+            storageFailed = true;
+        }
         return null;
     }
 
@@ -100,8 +105,10 @@
         </section>
         <details class="cookie-details">
             <summary>Więcej o zapamiętywaniu ustawień</summary>
-            <p>W tej wersji strony nie używamy narzędzi analitycznych ani reklamowych. Czcionki i zdjęcia są udostępniane z serwera strony. Wybór ustawień przechowujemy lokalnie w Twojej przeglądarce przez 180 dni; po tym czasie zapytamy ponownie.</p>
-            <p>Wyłączenie mapy zatrzyma jej dalsze wczytywanie. Nie usuwa to danych wcześniej przekazanych Google ani plików zapisanych przez tę usługę — możesz usunąć je w ustawieniach przeglądarki.</p>
+            <div class="cookie-details__content">
+                <p>W tej wersji strony nie używamy narzędzi analitycznych ani reklamowych. Czcionki i zdjęcia są udostępniane z serwera strony. Wybór ustawień przechowujemy lokalnie w Twojej przeglądarce przez 180 dni; po tym czasie zapytamy ponownie.</p>
+                <p>Wyłączenie mapy zatrzyma jej dalsze wczytywanie. Nie usuwa to danych wcześniej przekazanych Google ani plików zapisanych przez tę usługę — możesz usunąć je w ustawieniach przeglądarki.</p>
+            </div>
         </details>
         <p class="cookie-storage-warning" hidden>Przeglądarka nie pozwala zapamiętać ustawień. Twój wybór będzie działał na tej stronie; przy kolejnym wejściu możemy zapytać ponownie.</p>
         <div class="cookie-actions">
@@ -121,6 +128,42 @@
     const warning = settings.querySelector(".cookie-storage-warning");
     let previousFocus = null;
     let statusTimeout;
+
+    const details = settings.querySelector(".cookie-details");
+    const detailsContent = details.querySelector(".cookie-details__content");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let detailsExpanded = details.open;
+    let detailsAnimation = null;
+
+    function finishDetailsAnimation() {
+        details.open = detailsExpanded;
+        if (detailsAnimation) {
+            detailsAnimation.onfinish = null;
+            detailsAnimation.cancel();
+            detailsAnimation = null;
+        }
+    }
+
+    details.querySelector("summary").addEventListener("click", (event) => {
+        event.preventDefault();
+        // Measure the current frame before interrupting an animation on a rapid click.
+        const startHeight = details.open ? detailsContent.getBoundingClientRect().height : 0;
+        detailsExpanded = !detailsExpanded;
+        finishDetailsAnimation();
+        if (reducedMotion.matches || typeof detailsContent.animate !== "function") return;
+
+        // Keep native details open while its content is animating in either direction.
+        details.open = true;
+        detailsAnimation = detailsContent.animate([
+            { height: `${startHeight}px` },
+            { height: `${detailsExpanded ? detailsContent.scrollHeight : 0}px` }
+        ], { duration: 280, easing: "ease-in-out", fill: "forwards" });
+        detailsAnimation.onfinish = finishDetailsAnimation;
+    });
+
+    // Return to intrinsic height when the available width or motion preference changes.
+    window.addEventListener("resize", finishDetailsAnimation);
+    reducedMotion.addEventListener("change", finishDetailsAnimation);
 
     function ageConfirmed() {
         return !root.classList.contains("age-check-required");
@@ -143,6 +186,7 @@
     }
 
     function closeSettings() {
+        finishDetailsAnimation();
         if (settings.open) settings.close();
         root.classList.remove("cookie-settings-open");
         applyPreferences();

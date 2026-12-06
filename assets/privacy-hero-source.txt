@@ -1,0 +1,21 @@
+Fotografia hero strony polityki prywatności
+
+Autor: Den Harrson
+Tytuł: Padlock on blue wooden door
+Strona źródłowa: https://unsplash.com/photos/padlock-on-blue-wooden-door-GEi59BzrvVU
+Licencja: https://unsplash.com/license
+Bezpłatne wykorzystanie komercyjne dozwolone na warunkach Unsplash License.
+
+Źródło podaje publikację 14 lutego 2021 r., aparat FUJIFILM X-T2
+i miejsce wykonania: Kotor, Czarnogóra. Jest to fotografia wykonana aparatem,
+nie obraz wygenerowany przez AI. Zdjęcie jest ilustracyjne.
+Źródło i licencję sprawdzono 6 grudnia 2026 r.
+
+privacy-hero-desktop.jpg:
+https://images.unsplash.com/photo-1613331700917-0992a56b4314?auto=format&fit=crop&fm=jpg&q=85&w=1920
+
+privacy-hero-mobile.jpg:
+https://images.unsplash.com/photo-1613331700917-0992a56b4314?auto=format&fit=crop&fm=jpg&q=80&w=960
+
+Warianty pobrano w rozdzielczościach 1920 i 960 px, z kompresją JPEG.
+Kadrowanie i przyciemnienie tła wykonuje CSS. Pliki są serwowane lokalnie.
