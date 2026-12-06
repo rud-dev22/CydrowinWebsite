@@ -139,6 +139,14 @@ nav ul {
   align-items: center;
 }
 
+#main-nav {
+  margin-left: auto;
+}
+
+#main-nav ul {
+  padding-inline-end: 0;
+}
+
 #main-nav a {
   color: var(--text);
   transition: color 0.3s ease;
@@ -149,8 +157,21 @@ nav ul {
 }
 
 .basket {
+  display: block;
+  width: 40px;
   height: 40px;
   fill: var(--brand)
+}
+
+.header-basket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 44px;
+  margin-inline: 1.75rem 2rem;
+  order: 1;
 }
 
 @media (max-width: 1000px) {
@@ -160,9 +181,11 @@ nav ul {
   }
 
   .header-inner {
+    --header-inline-padding: clamp(1.5rem, 4vw, 2rem);
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    padding: 0 1rem;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+    column-gap: clamp(1rem, 3vw, 1.5rem);
+    padding: 0 var(--header-inline-padding);
   }
 
   /* The top row casts its shadow over the separate navigation panel. */
@@ -171,7 +194,7 @@ nav ul {
     grid-column: 1 / -1;
     grid-row: 1;
     align-self: stretch;
-    margin-inline: -1rem;
+    margin-inline: calc(-1 * var(--header-inline-padding));
     background: white;
     box-shadow: 0 6px 16px -8px rgba(64, 39, 20, 0.3);
     pointer-events: none;
@@ -179,8 +202,10 @@ nav ul {
   }
 
   .brand {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
+    min-width: 0;
+    justify-self: start;
     margin-block: 1.25rem;
     z-index: 2;
   }
@@ -190,8 +215,17 @@ nav ul {
     max-width: 100%;
     max-height: 75px;
     height: auto;
-    margin-inline: auto;
+    margin-inline: 0;
     padding-inline: 0;
+  }
+
+  .header-basket {
+    grid-column: 2;
+    grid-row: 1;
+    width: 44px;
+    margin: 0;
+    order: 0;
+    z-index: 2;
   }
 
   .nav-ready .nav-toggle {
@@ -206,7 +240,7 @@ nav ul {
   #main-nav {
     grid-column: 1 / -1;
     grid-row: 2;
-    margin-inline: -1rem;
+    margin-inline: calc(-1 * var(--header-inline-padding));
     background: white;
     box-shadow: 0 8px 18px -14px rgba(64, 39, 20, 0.25);
     z-index: 0;
@@ -270,11 +304,6 @@ nav ul {
 
   #main-nav a:focus-visible {
     outline-offset: -3px;
-  }
-
-  #main-nav .basket {
-    display: block;
-    margin: 0.5rem auto 0;
   }
 }
 
@@ -1481,7 +1510,7 @@ footer {
 }
 
 .heroShop--article::after {
-  background: linear-gradient(to bottom, rgba(27, 19, 16, 0.3), rgba(27, 19, 16, 0.48) 65%, var(--bg) 100%);
+  background: linear-gradient(to bottom, rgba(27, 19, 16, 0.3), rgba(27, 19, 16, 0.48) 65%, var(--bg) calc(100% - 12px), var(--bg) 100%);
 }
 
 .article-hero__content {
@@ -1511,6 +1540,9 @@ footer {
 }
 
 .article-content {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
   background: var(--bg);
   color: var(--text);
   padding: 1.5rem 1.5rem 5rem;
@@ -1612,6 +1644,13 @@ footer {
 
   .article-content {
     padding-bottom: 3rem;
+  }
+}
+
+/* Reframe the portrait only on wide screens; retain the original laptop layout. */
+@media (min-width: 1600px) {
+  .heroShop--interview {
+    --article-image-position: center 10%;
   }
 }
 
