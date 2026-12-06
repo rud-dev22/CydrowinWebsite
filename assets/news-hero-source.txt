@@ -1,0 +1,7 @@
+Downloaded: 2026-12-06
+These files are local copies of the same Pexels photo already referenced by style.css. The image was not edited.
+Photo ID: 15112081
+Photo page: https://www.pexels.com/photo/15112081/
+License: https://www.pexels.com/license/
+news-hero-desktop.jpg: https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=1920
+news-hero-mobile.jpg: https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=960

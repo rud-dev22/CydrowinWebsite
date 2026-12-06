@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" class="age-check-required">
 
 <head>
     <meta charset="utf-8">
@@ -7,12 +7,30 @@
     <title>Wywiad udzielony w prasie „Aktualności Złotowskie” • Cydrowin</title>
     <meta name="description" content="Historia Pawła Rudnika i początków winiarni Cydrowin w Jastrowiu, opisana w lokalnej prasie w 2021 roku.">
     <link rel="icon" href="assets/symbol-kolor.png">
+    <script src="age-gate.js"></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Kumbh Sans">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap">
+    <link rel="stylesheet" href="cookie-consent.css">
+    <script src="cookie-consent.js" defer></script>
+    <link rel="stylesheet" href="fonts.css">
 </head>
 
 <body class="shop-page article-page">
+    <dialog class="age-gate" id="age-gate" open aria-labelledby="age-gate-title" aria-describedby="age-gate-description">
+        <div class="age-gate__panel">
+            <img class="age-gate__logo" src="assets/logo-kolor.png" alt="Cydrowin" width="208">
+            <span class="age-gate__badge" aria-hidden="true">18+</span>
+            <h2 class="age-gate__title" id="age-gate-title" tabindex="-1">Czy masz ukończone 18 lat?</h2>
+            <p class="age-gate__description" id="age-gate-description">Na naszej stronie prezentujemy napoje alkoholowe. Zapraszamy wyłącznie osoby pełnoletnie.</p>
+            <div class="age-gate__actions" hidden>
+                <button class="age-gate__button" type="button" data-age-accept>Mam ukończone 18 lat</button>
+                <button class="age-gate__button age-gate__button--secondary" type="button" data-age-deny>Nie mam 18 lat</button>
+            </div>
+            <button class="age-gate__button age-gate__exit" type="button" hidden>Opuść stronę</button>
+            <p class="age-gate__note">Alkohol jest przeznaczony wyłącznie dla osób pełnoletnich.</p>
+            <p class="age-gate__unavailable">Do potwierdzenia wieku potrzebny jest JavaScript. Włącz go w przeglądarce i odśwież stronę. Jeśli jest już włączony, spróbuj ponownie załadować stronę.</p>
+        </div>
+    </dialog>
+
     <header>
         <div class="container header-inner">
             <div class="brand">

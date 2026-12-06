@@ -1,0 +1,12 @@
+Downloaded: 2026-12-06
+Fonts are unmodified Google Fonts WOFF2 subsets. SIL Open Font License 1.1; full license texts are included alongside the files.
+https://fonts.googleapis.com/css?family=Kumbh%20Sans
+KumbhSans-400-latin-ext.woff2 <- https://fonts.gstatic.com/s/kumbhsans/v27/c4mP1n92AsfhuCq6tVsaoIx1LQICk0boNoq0SjlDfnzKo-bF3mdQkZYw-L7vYko.woff2
+KumbhSans-400-latin.woff2 <- https://fonts.gstatic.com/s/kumbhsans/v27/c4mP1n92AsfhuCq6tVsaoIx1LQICk0boNoq0SjlDfnzKo-bF3mdQkZYw9r7v.woff2
+https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap
+WindSong-400-latin-ext.woff2 <- https://fonts.gstatic.com/s/windsong/v13/KR1WBsyu-P-GFEW57o9wF9CKvg.woff2
+WindSong-400-latin.woff2 <- https://fonts.gstatic.com/s/windsong/v13/KR1WBsyu-P-GFEW57o9-F9A.woff2
+WindSong-500-latin-ext.woff2 <- https://fonts.gstatic.com/s/windsong/v13/KR1RBsyu-P-GFEW57oeNNMW7nyzOjQ.woff2
+WindSong-500-latin.woff2 <- https://fonts.gstatic.com/s/windsong/v13/KR1RBsyu-P-GFEW57oeNNMW1nyw.woff2
+Kumbh Sans license: https://github.com/google/fonts/blob/main/ofl/kumbhsans/OFL.txt
+WindSong license: https://github.com/google/fonts/blob/main/ofl/windsong/OFL.txt

@@ -31,6 +31,159 @@ body {
   overflow-x: hidden;
 }
 
+/* Reveal the page only once the modal safely blocks interaction with it. */
+html.age-check-required,
+.age-check-required body {
+  overflow: hidden;
+}
+
+.age-check-required body > :not(.age-gate):not(.cookie-settings) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.age-check-required:has(.age-gate:modal) body > :not(.age-gate):not(.cookie-settings) {
+  visibility: visible;
+}
+
+.age-gate {
+  display: none;
+}
+
+.age-check-required .age-gate[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: rgb(28 19 18 / 40%);
+  text-align: center;
+}
+
+.age-gate::backdrop {
+  background: transparent;
+}
+
+.age-gate__panel {
+  box-sizing: border-box;
+  min-width: 0;
+  width: min(100%, 36rem);
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--accent);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  box-shadow: 0 1.25rem 4rem #75212a0d;
+}
+
+.age-gate__logo {
+  display: block;
+  width: min(13rem, 80%);
+  height: auto;
+  margin: 0 auto 2rem;
+}
+
+.age-gate__badge {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0 auto 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--brand);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.age-gate__title {
+  margin: 0 0 1rem;
+  color: var(--brand);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.age-gate__description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.age-gate__actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.age-gate__button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--brand);
+  border-radius: 0.5rem;
+  color: var(--bg);
+  background: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.3s ease
+}
+
+.age-gate__button:hover {
+  background: var(--brandDrk);
+}
+
+.age-gate__button--secondary {
+  color: var(--brand);
+  background: transparent;
+}
+
+.age-gate__button--secondary:hover {
+  background: var(--bgDrk);
+}
+
+.age-gate__button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.age-gate__title:focus {
+  outline: none;
+}
+
+.age-gate__note,
+.age-gate__unavailable {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.age-gate__exit {
+  margin-top: 2rem;
+}
+
+.age-gate [hidden] {
+  display: none;
+}
+
 a {
   color: var(--text);
   text-decoration: none
@@ -1473,9 +1626,8 @@ footer {
 }
 
 .heroShop--news .heroShop-image {
-  background-image: url("https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=1920"),
-    url("assets/aktualnosci-winiarnia-swiatlo.webp");
-  background-position: center, center 20%;
+  background-image: url("assets/news-hero-desktop.jpg");
+  background-position: center;
 }
 
 .heroShop--news::after {
@@ -1493,9 +1645,8 @@ footer {
   }
 
   .heroShop--news .heroShop-image {
-    background-image: url("https://images.pexels.com/photos/15112081/pexels-photo-15112081.jpeg?auto=compress&cs=tinysrgb&w=960"),
-      url("assets/aktualnosci-winiarnia-swiatlo-mobile.webp");
-    background-position: center, center 65%;
+    background-image: url("assets/news-hero-mobile.jpg");
+    background-position: center;
   }
 }
 
