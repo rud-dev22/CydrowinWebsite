@@ -55,11 +55,11 @@
     const banner = document.createElement("section");
     banner.className = "cookie-banner";
     banner.hidden = true;
-    banner.setAttribute("aria-label", "Informacja o plikach cookie");
+    banner.setAttribute("aria-label", "Informacja o\u00a0plikach cookie");
     banner.innerHTML = `
         <div class="cookie-banner__copy">
             <h2>Twoja prywatność ma znaczenie</h2>
-            <p>Zapamiętujemy potwierdzenie wieku i Twój wybór ustawień. Opcjonalna mapa Google może korzystać z plików cookie i zostanie wczytana tylko za Twoją zgodą. Ustawienia zmienisz w każdej chwili przyciskiem z ciasteczkiem.</p>
+            <p>Zapamiętujemy potwierdzenie wieku i&nbsp;Twój wybór ustawień. Opcjonalna mapa Google może korzystać z&nbsp;plików cookie i&nbsp;zostanie wczytana tylko za Twoją zgodą. Ustawienia zmienisz w&nbsp;każdej chwili przyciskiem z&nbsp;ciasteczkiem.</p>
         </div>
         <div class="cookie-actions">
             <button type="button" class="cookie-button" data-cookie-accept>Akceptuj wszystkie</button>
@@ -83,31 +83,30 @@
             </button>
         </div>
         <div class="cookie-settings__header">
-            <h2 id="cookie-settings-title" tabindex="-1">Pliki cookie i prywatność</h2>
+            <h2 id="cookie-settings-title" tabindex="-1">Pliki cookie i&nbsp;prywatność</h2>
         </div>
-        <p class="cookie-settings__intro" id="cookie-settings-intro">Ty decydujesz, czy włączyć dodatkowe funkcje. Z całej strony możesz korzystać także bez zgody na mapę Google.</p>
+        <p class="cookie-settings__intro" id="cookie-settings-intro">Ty decydujesz, czy włączyć dodatkowe funkcje. Z&nbsp;całej strony możesz korzystać także bez zgody na mapę Google.</p>
         <section class="cookie-category" aria-labelledby="cookie-necessary-title">
             <div class="cookie-category__heading">
                 <h3 id="cookie-necessary-title">Niezbędne</h3>
                 <span class="cookie-category__badge">Zawsze aktywne</span>
             </div>
-            <p class="cookie-category__description">Pamięć przeglądarki pozwala zapamiętać potwierdzenie pełnoletności na czas wizyty w tej karcie oraz Twoje ustawienia prywatności przez 180 dni. Nie służy do reklam ani śledzenia.</p>
+            <p class="cookie-category__description">Pamięć przeglądarki pozwala zapamiętać potwierdzenie pełnoletności na czas wizyty w&nbsp;tej karcie oraz Twoje ustawienia prywatności przez 180 dni. Nie służy do reklam ani śledzenia.</p>
         </section>
         <section class="cookie-category" aria-labelledby="cookie-maps-title">
             <div class="cookie-category__heading">
                 <h3 id="cookie-maps-title">Mapy Google</h3>
                 <label class="cookie-toggle" for="cookie-maps">
                     <input type="checkbox" id="cookie-maps" aria-labelledby="cookie-maps-title" aria-describedby="cookie-maps-description">
-                    <span aria-hidden="true">Włącz</span>
                 </label>
             </div>
-            <p class="cookie-category__description" id="cookie-maps-description">Po włączeniu wyświetlimy mapę dojazdu w sekcji Kontakt. Google otrzyma m.in. Twój adres IP i może korzystać z własnych plików cookie. <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">Polityka prywatności Google (otwiera nową kartę)</a>.</p>
+            <p class="cookie-category__description" id="cookie-maps-description">Po włączeniu wyświetlimy mapę dojazdu w&nbsp;sekcji Kontakt. Google otrzyma m.in. Twój adres IP i&nbsp;może korzystać z&nbsp;własnych plików cookie. <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">Polityka prywatności Google (otwiera nową kartę)</a>.</p>
         </section>
         <details class="cookie-details">
-            <summary>Więcej o zapamiętywaniu ustawień</summary>
+            <summary>Więcej o&nbsp;zapamiętywaniu ustawień</summary>
             <div class="cookie-details__content">
-                <p>W tej wersji strony nie używamy narzędzi analitycznych ani reklamowych. Czcionki i zdjęcia są udostępniane z serwera strony. Wybór ustawień przechowujemy lokalnie w Twojej przeglądarce przez 180 dni; po tym czasie zapytamy ponownie.</p>
-                <p>Wyłączenie mapy zatrzyma jej dalsze wczytywanie. Nie usuwa to danych wcześniej przekazanych Google ani plików zapisanych przez tę usługę — możesz usunąć je w ustawieniach przeglądarki.</p>
+                <p>W&nbsp;tej wersji strony nie używamy narzędzi analitycznych ani reklamowych. Czcionki i&nbsp;zdjęcia są udostępniane z&nbsp;serwera strony. Wybór ustawień przechowujemy lokalnie w&nbsp;Twojej przeglądarce przez 180 dni; po tym czasie zapytamy ponownie.</p>
+                <p>Wyłączenie mapy zatrzyma jej dalsze wczytywanie. Nie usuwa to danych wcześniej przekazanych Google ani plików zapisanych przez tę usługę — możesz usunąć je w&nbsp;ustawieniach przeglądarki.</p>
             </div>
         </details>
         <p class="cookie-storage-warning" hidden>Przeglądarka nie pozwala zapamiętać ustawień. Twój wybór będzie działał na tej stronie; przy kolejnym wejściu możemy zapytać ponownie.</p>
@@ -128,6 +127,7 @@
     const warning = settings.querySelector(".cookie-storage-warning");
     let previousFocus = null;
     let statusTimeout;
+    let statusAnimation = null;
 
     const details = settings.querySelector(".cookie-details");
     const detailsContent = details.querySelector(".cookie-details__content");
@@ -164,6 +164,30 @@
     // Return to intrinsic height when the available width or motion preference changes.
     window.addEventListener("resize", finishDetailsAnimation);
     reducedMotion.addEventListener("change", finishDetailsAnimation);
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches && statusAnimation) hideStatus();
+    });
+
+    function hideStatus() {
+        status.hidden = true;
+        if (statusAnimation) {
+            statusAnimation.onfinish = null;
+            statusAnimation.cancel();
+            statusAnimation = null;
+        }
+    }
+
+    function fadeStatus() {
+        if (reducedMotion.matches || typeof status.animate !== "function") {
+            hideStatus();
+            return;
+        }
+        statusAnimation = status.animate([
+            { opacity: 1 },
+            { opacity: 0 }
+        ], { duration: 350, easing: "ease-out", fill: "forwards" });
+        statusAnimation.onfinish = hideStatus;
+    }
 
     function ageConfirmed() {
         return !root.classList.contains("age-check-required");
@@ -217,12 +241,13 @@
             storageFailed = true;
         }
         closeSettings();
+        window.clearTimeout(statusTimeout);
+        hideStatus();
         status.textContent = storageFailed
             ? "Ustawienia działają na tej stronie. Przeglądarka nie pozwoliła ich zapamiętać na kolejną wizytę."
-            : "Zapisano ustawienia prywatności. Możesz je zmienić przyciskiem z ciasteczkiem.";
+            : "Zapisano ustawienia prywatności. Możesz je zmienić przyciskiem z\u00a0ciasteczkiem.";
         status.hidden = false;
-        window.clearTimeout(statusTimeout);
-        statusTimeout = window.setTimeout(() => { status.hidden = true; }, 6000);
+        statusTimeout = window.setTimeout(fadeStatus, 6000);
     }
 
     document.addEventListener("click", (event) => {

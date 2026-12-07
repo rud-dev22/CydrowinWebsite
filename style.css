@@ -1028,6 +1028,10 @@ nav ul {
   --gallery-inline-padding: clamp(1rem, 4vw, 4rem);
   --gallery-card-gap: clamp(6rem, 12vw, 9rem);
   --gallery-caption-gap: clamp(2rem, 3vw, 2.625rem);
+  position: relative;
+  z-index: 1;
+  /* Cover fractional-pixel seams against the parallax section when zooming. */
+  margin-top: -2px;
   display: block;
   background-image: linear-gradient(to bottom, black 37.5%, var(--bgDrk));
   height: fit-content;
@@ -1951,13 +1955,12 @@ footer {
 
 .delivery-table th,
 .delivery-table td {
-  padding: 1rem 0.75rem;
+  padding: 1rem;
   border-bottom: 1px solid #ded6cd;
 }
 
 .delivery-table thead th {
   color: var(--brand);
-  background: var(--bgDrk);
   font-size: 0.95rem;
 }
 

@@ -33,7 +33,7 @@
             }
 
             const denied = decision === "denied";
-            title.textContent = denied ? "Do zobaczenia w przyszłości" : "Czy masz ukończone 18 lat?";
+            title.textContent = denied ? "Do zobaczenia w\u00a0przyszłości" : "Czy masz ukończone 18 lat?";
             description.textContent = denied
                 ? "Treści na tej stronie są przeznaczone wyłącznie dla osób pełnoletnich. Nie możesz teraz przejść dalej."
                 : "Na naszej stronie prezentujemy napoje alkoholowe. Zapraszamy wyłącznie osoby pełnoletnie.";

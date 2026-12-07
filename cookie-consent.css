@@ -352,10 +352,9 @@ html.cookie-settings-open,
   max-width: min(34rem, calc(100% - 32px));
   margin-inline: auto;
   padding: 0.875rem 1.25rem;
-  border: 1px solid var(--accent);
   border-radius: 0.75rem;
   background: var(--bg);
-  box-shadow: 0 6px 24px #48242426;
+  box-shadow: 0 6px 24px #4824245b;
   font-size: 0.875rem;
   line-height: 1.5;
   text-align: center;
