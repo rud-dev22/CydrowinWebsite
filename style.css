@@ -486,6 +486,9 @@ nav ul {
   height: 500px;
   overflow: hidden;
   isolation: isolate;
+  /* Keep the slideshow and its mask on a stable layer as the mobile menu expands. */
+  contain: paint;
+  transform: translateZ(0);
   background: var(--bg);
 }
 
@@ -1650,10 +1653,11 @@ footer {
   }
 }
 
-/* Polityka prywatności i regulamin */
+/* Strony informacyjne */
 
 .heroShop--privacy,
-.heroShop--terms {
+.heroShop--terms,
+.heroShop--delivery {
   --hero-title-size: clamp(2.5rem, 5.5vw, 5.5rem);
 }
 
@@ -1667,14 +1671,16 @@ footer {
 }
 
 .heroShop--privacy h1,
-.heroShop--terms h1 {
+.heroShop--terms h1,
+.heroShop--delivery h1 {
   line-height: 1.15;
   white-space: normal;
   text-wrap: balance;
 }
 
 .privacy-content,
-.terms-content {
+.terms-content,
+.delivery-content {
   position: relative;
   z-index: 1;
   margin-top: -2px;
@@ -1684,7 +1690,8 @@ footer {
 }
 
 .privacy-content__inner,
-.terms-content__inner {
+.terms-content__inner,
+.delivery-content__inner {
   max-width: 850px;
   margin-inline: auto;
 }
@@ -1709,7 +1716,8 @@ footer {
 }
 
 .privacy-content a,
-.terms-content a {
+.terms-content a,
+.delivery-content a {
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -1717,13 +1725,15 @@ footer {
 }
 
 .privacy-page a:focus-visible,
-.terms-page a:focus-visible {
+.terms-page a:focus-visible,
+.delivery-page a:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 5px;
 }
 
 .privacy-photo-credit,
-.terms-photo-credit {
+.terms-photo-credit,
+.delivery-photo-credit {
   margin: 3rem 0 0;
   padding-top: 1.25rem;
   border-top: 1px solid #ded6cd;
@@ -1733,7 +1743,8 @@ footer {
 
 @media (max-width: 900px) {
   .heroShop--privacy,
-  .heroShop--terms {
+  .heroShop--terms,
+  .heroShop--delivery {
     --hero-parallax-bleed: 48px;
   }
 
@@ -1883,6 +1894,145 @@ footer {
 
   .terms-section li {
     padding-left: 0.25rem;
+  }
+}
+
+/* Dostawa, zwroty i wymiana */
+
+.heroShop--delivery .heroShop-image {
+  background-image: url("assets/delivery-hero-desktop.jpg");
+  background-position: center 68%;
+}
+
+.heroShop--delivery::after {
+  background: linear-gradient(to bottom, rgb(27 19 16 / 30%), rgb(27 19 16 / 42%) 58%, var(--bg) 100%);
+}
+
+.delivery-content {
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.delivery-content h2 {
+  margin: 0 0 1.5rem;
+  color: var(--brand);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.35;
+  scroll-margin-top: 2rem;
+}
+
+.delivery-intro {
+  margin: 0;
+}
+
+.delivery-free {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2.5rem 0 3rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+  background: var(--bgDrk);
+  color: var(--brand);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.delivery-free svg {
+  flex: 0 0 auto;
+}
+
+.delivery-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.delivery-table th,
+.delivery-table td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid #ded6cd;
+}
+
+.delivery-table thead th {
+  color: var(--brand);
+  background: var(--bgDrk);
+  font-size: 0.95rem;
+}
+
+.delivery-table tbody th {
+  font-weight: 400;
+}
+
+.delivery-table td,
+.delivery-table thead th:last-child {
+  text-align: right;
+}
+
+.delivery-table td {
+  color: var(--brand);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delivery-table sup {
+  margin-left: 0.1em;
+  font-size: 0.75em;
+}
+
+.delivery-notes {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.delivery-notes p {
+  margin: 0.5rem 0;
+  scroll-margin-top: 2rem;
+}
+
+.delivery-notes p:first-child {
+  margin-bottom: 1rem;
+}
+
+.delivery-returns {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid #ded6cd;
+}
+
+.delivery-returns p {
+  margin: 0 0 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .heroShop--delivery .heroShop-image {
+    background-image: url("assets/delivery-hero-mobile.jpg");
+    background-position: 55% 68%;
+  }
+}
+
+@media (max-width: 600px) {
+  .delivery-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .delivery-free {
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .delivery-free svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .delivery-table th,
+  .delivery-table td {
+    padding: 0.875rem 0.5rem;
   }
 }
 

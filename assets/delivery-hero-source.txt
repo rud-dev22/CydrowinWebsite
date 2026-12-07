@@ -1,0 +1,21 @@
+Fotografia hero strony dostawy
+
+Autor: Kaboompics
+Tytuł: Cardboard box on dark wooden table near tape and scissors
+Strona źródłowa: https://www.pexels.com/photo/cardboard-box-on-dark-wooden-table-near-tape-and-scissors-4498152/
+Licencja: https://www.pexels.com/license/
+Bezpłatne wykorzystanie na stronie komercyjnej dozwolone na warunkach Pexels License.
+
+Źródło podaje datę wykonania 8 maja 2020 r., publikację 27 maja 2020 r.
+i aparat Canon EOS 5D Mark IV. Jest to fotografia wykonana aparatem,
+nie obraz wygenerowany przez AI. Zdjęcie jest ilustracyjne.
+Źródło i licencję sprawdzono 7 grudnia 2026 r.
+
+delivery-hero-desktop.jpg:
+https://images.pexels.com/photos/4498152/pexels-photo-4498152.jpeg?auto=compress&cs=tinysrgb&w=1920
+
+delivery-hero-mobile.jpg:
+https://images.pexels.com/photos/4498152/pexels-photo-4498152.jpeg?auto=compress&cs=tinysrgb&w=960
+
+Warianty pobrano w rozdzielczościach 1920 i 960 px, z kompresją JPEG.
+Kadrowanie i przyciemnienie tła wykonuje CSS. Pliki są serwowane lokalnie.
