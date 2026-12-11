@@ -504,20 +504,3 @@ document.addEventListener('DOMContentLoaded', function () {
         form.reset();
     });
 });
-
-// counter
-
-const numberOfProducts = document.querySelector("input.number");
-if (numberOfProducts) {
-    numberOfProducts.value = 1;
-}
-
-function increment() {
-    numberOfProducts.value = Number(numberOfProducts.value) + 1;
-}
-
-function decrement() {
-    if (Number(numberOfProducts.value) !== 0) {
-        numberOfProducts.value = Number(numberOfProducts.value) - 1;
-    }
-}

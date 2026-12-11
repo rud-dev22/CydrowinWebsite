@@ -59,7 +59,7 @@
     banner.innerHTML = `
         <div class="cookie-banner__copy">
             <h2>Twoja prywatność ma znaczenie</h2>
-            <p>Zapamiętujemy potwierdzenie wieku i&nbsp;Twój wybór ustawień. Opcjonalna mapa Google może korzystać z&nbsp;plików cookie i&nbsp;zostanie wczytana tylko za Twoją zgodą. Ustawienia zmienisz w&nbsp;każdej chwili przyciskiem z&nbsp;ciasteczkiem.</p>
+            <p>Zapamiętujemy potwierdzenie wieku, zawartość koszyka i&nbsp;Twój wybór ustawień. Opcjonalna mapa Google może korzystać z&nbsp;plików cookie i&nbsp;zostanie wczytana tylko za Twoją zgodą. Ustawienia zmienisz w&nbsp;każdej chwili przyciskiem z&nbsp;ciasteczkiem.</p>
         </div>
         <div class="cookie-actions">
             <button type="button" class="cookie-button" data-cookie-accept>Akceptuj wszystkie</button>
@@ -91,7 +91,7 @@
                 <h3 id="cookie-necessary-title">Niezbędne</h3>
                 <span class="cookie-category__badge">Zawsze aktywne</span>
             </div>
-            <p class="cookie-category__description">Pamięć przeglądarki pozwala zapamiętać potwierdzenie pełnoletności na czas wizyty w&nbsp;tej karcie oraz Twoje ustawienia prywatności przez 180 dni. Nie służy do reklam ani śledzenia.</p>
+            <p class="cookie-category__description">Przeglądarka zapamiętuje potwierdzenie pełnoletności na czas wizyty w&nbsp;tej karcie, a&nbsp;ustawienia prywatności przez 180 dni. Wybrane wina i&nbsp;liczbę butelek przechowuje do usunięcia ich z&nbsp;koszyka lub wyczyszczenia danych strony. Te informacje nie służą do reklam ani śledzenia.</p>
         </section>
         <section class="cookie-category" aria-labelledby="cookie-maps-title">
             <div class="cookie-category__heading">
