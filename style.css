@@ -967,9 +967,9 @@ nav ul {
   font-size: clamp(1rem, 1.45vw, 1.25rem);
 
   text-align: justify;
-  hyphens: auto;
+  /* hyphens: auto;
   overflow-wrap: break-word;
-  word-break: normal;
+  word-break: normal; */
   font-style: italic;
   line-height: 1.6;
   color: var(--muted);
