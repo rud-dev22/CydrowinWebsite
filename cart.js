@@ -4,6 +4,7 @@
     const form = document.querySelector(".add-to-cart");
     const number = form?.querySelector(".number");
     const catalogUrl = document.currentScript.dataset.catalog;
+    const ordersUrl = document.currentScript.dataset.orders;
 
     // Only these local IDs can form links or image paths. Prices here are for static pages only.
     const wines = {
@@ -25,6 +26,8 @@
 
     let catalogState = "ready";
     let offers = {};
+    let checkoutConfig = null;
+    const checkout = window.createCheckout?.({ ordersUrl, wines, price, openCart, refreshCatalog, clearOrderedCart });
     if (!catalogUrl) {
         for (const [id, wine] of Object.entries(wines)) {
             offers[id] = { price: wine.price, available: true, stock: null, volume: "0,75" };
@@ -143,7 +146,8 @@
                     <span>Razem <span class="cart-quantity"></span></span>
                     <strong></strong>
                 </div>
-                <p>Zamówienia online nie są jeszcze dostępne.</p>
+                <p class="cart-notice"></p>
+                <a class="cart-order" href="zamowienie.html" hidden>Przejdź do zamówienia</a>
             </div>
             <a class="cart-shop" href="sklep.html#wina"></a>
         </div>`;
@@ -151,6 +155,8 @@
     const list = dialog.querySelector(".cart-list");
     const empty = dialog.querySelector(".cart-empty");
     const shopLink = dialog.querySelector(".cart-shop");
+    const orderLink = dialog.querySelector(".cart-order");
+    const notice = dialog.querySelector(".cart-notice");
     const closeButton = dialog.querySelector(".cart-close");
     const total = dialog.querySelector(".cart-total strong");
     const warning = dialog.querySelector(".cart-warning");
@@ -176,6 +182,18 @@
         total.textContent = complete ? price(amount) : "—";
         shopLink.textContent = !count ? "Przejdź do sklepu" : storageFailed ? "Wróć do strony" : "Kontynuuj zakupy";
         warning.hidden = !storageFailed || !count;
+        const canOrder = !!checkoutConfig && complete && !storageFailed && count > 0;
+        orderLink.hidden = !canOrder;
+        if (checkout) orderLink.textContent = checkout.completed() ? "Przejdź do zamówienia" : "Wróć do zamówienia";
+        notice.hidden = storageFailed;
+        notice.textContent = canOrder ? "Tryb testowy. Koszt dostawy sprawdzisz w zamówieniu."
+            : catalogState === "loading" ? "Sprawdzamy dostępność win…"
+            : catalogState === "error" ? "Nie udało się sprawdzić cen. Odśwież stronę."
+            : !complete ? "Popraw zawartość koszyka, aby przejść dalej."
+            : "Zamówienia online nie są jeszcze dostępne.";
+        if (checkout && items === cart) {
+            checkout.update({ cart, offers, amount, complete, catalogState, config: checkoutConfig, storageFailed });
+        }
         number?.setCustomValidity("");
         updateAvailability();
     }
@@ -189,6 +207,19 @@
             storageFailed = true;
         }
         updateSummary();
+    }
+
+    function clearOrderedCart(items) {
+        // Never erase a different basket saved in another tab during the request.
+        cart = readCart();
+        if (!storageFailed && items.length === Object.keys(cart).length &&
+            items.every(({ sku, quantity }) => cart[sku] === quantity)) {
+            cart = {};
+            saveCart();
+        } else {
+            updateSummary();
+        }
+        closeCart();
     }
 
     function renderItems() {
@@ -299,14 +330,34 @@
         dialog.scrollTop = 0;
         dialog.querySelector(".cart-body").scrollTop = 0;
     }
-    basket.addEventListener("click", openCart);
-    closeButton.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
-    });
-    shopLink.addEventListener("click", (event) => {
-        if (!warning.hidden) event.preventDefault();
+
+    async function closeCart(destination) {
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
+        dialog.classList.add("is-closing");
+        // Keep the modal and its backdrop visible until the slide finishes or is cancelled.
+        const slide = dialog.getAnimations().find((animation) => animation.transitionProperty === "transform");
+        if (slide) await slide.finished.catch(() => {});
         dialog.close();
+        dialog.classList.remove("is-closing");
+        if (destination) window.location.assign(destination);
+    }
+
+    basket.addEventListener("click", openCart);
+    closeButton.addEventListener("click", () => closeCart());
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeCart();
+    });
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) closeCart();
+
+        const link = event.target.closest("a");
+        if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
+            || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+        event.preventDefault();
+        const stayHere = (link === shopLink && !warning.hidden)
+            || (link === orderLink && checkout && !checkout.completed());
+        closeCart(stayHere ? null : link.href);
     });
 
     function cardPrice(offer) {
@@ -342,13 +393,23 @@
         // Discard the previous quote without discarding the customer's selection.
         catalogState = "loading";
         offers = {};
+        checkoutConfig = null;
         renderCatalog();
         const request = new AbortController();
         const timeout = setTimeout(() => request.abort(), 10000);
         try {
             const response = await fetch(catalogUrl, { mode: "same-origin", cache: "no-store", signal: request.signal });
             if (!response.ok) throw new Error("Catalogue unavailable");
-            offers = parseCatalog(await response.json());
+            const data = await response.json();
+            offers = parseCatalog(data);
+            if (ordersUrl && Number.isSafeInteger(data.checkout?.freeShipping) && data.checkout.freeShipping > 0 &&
+                ["pickup", "inpost", "dhl", "locker"].every((key) => {
+                    const rate = data.checkout.delivery?.[key];
+                    return typeof rate?.label === "string" && [rate.online, rate.cod].every(
+                        (cost) => Number.isSafeInteger(cost) && cost >= 0);
+                })) {
+                checkoutConfig = data.checkout;
+            }
             catalogState = "ready";
         } catch {
             catalogState = "error";

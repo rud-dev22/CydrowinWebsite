@@ -38,7 +38,7 @@ header( 'Cache-Control: no-cache' );
 if ( $ext === 'html' ) {
     echo str_replace(
         '<script src="cart.js" defer>',
-        '<script src="cart.js" data-catalog="zaplecze/?rest_route=/cydrowin/v1/products" defer>',
+        '<script src="cart.js" data-catalog="zaplecze/?rest_route=/cydrowin/v1/products" data-orders="zaplecze/?rest_route=/cydrowin/v1/orders" defer>',
         file_get_contents( $file )
     );
 } else {

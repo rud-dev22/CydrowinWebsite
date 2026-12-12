@@ -107,20 +107,33 @@ html:has(.cart[open]) {
 
 @media (prefers-reduced-motion: no-preference) {
   .cart[open] {
-    animation: cart-slide-in 280ms cubic-bezier(0.22, 0.7, 0.15, 1);
+    --offscreen: translateX(calc(100% + 50px));
+    transition: transform 280ms cubic-bezier(0.22, 0.7, 0.15, 1);
   }
 
   .cart[open]::backdrop {
-    animation: cart-fade-in 220ms ease-out;
+    transition: opacity 220ms ease-out;
   }
-}
 
-@keyframes cart-slide-in {
-  from { transform: translateX(100%); }
-}
+  .cart[open].is-closing {
+    transform: var(--offscreen);
+    transition: transform 240ms cubic-bezier(0.55, 0, 0.8, 0.4);
+  }
 
-@keyframes cart-fade-in {
-  from { opacity: 0; }
+  .cart[open].is-closing::backdrop {
+    opacity: 0;
+    transition-timing-function: ease-in;
+  }
+
+  @starting-style {
+    .cart[open] {
+      transform: var(--offscreen);
+    }
+
+    .cart[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 .cart [hidden] {
@@ -351,7 +364,8 @@ html:has(.cart[open]) {
   color: var(--brand);
 }
 
-.cart-shop {
+.cart-shop,
+.cart-order {
   display: block;
   text-align: center;
   background: var(--brand);
@@ -363,8 +377,22 @@ html:has(.cart[open]) {
   transition: background-color 200ms;
 }
 
-.cart-shop:hover {
+.cart-shop:hover,
+.cart-order:hover {
   background: var(--brandDrk);
+}
+
+.cart-summary:has(.cart-order:not([hidden])) .cart-shop {
+  margin-top: 0.6rem;
+  padding: 0.6rem;
+  background: transparent;
+  color: var(--brand);
+  font-size: 0.95rem;
+}
+
+.cart-summary:has(.cart-order:not([hidden])) .cart-shop:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 390px) {

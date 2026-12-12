@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: Cydrowin – katalog win
- * Description: Publikuje dane kart win dla strony Cydrowin i wyłącza sprzedaż w WooCommerce.
+ * Description: Udostępnia katalog win i blokuje publiczną sprzedaż w WooCommerce.
  */
 namespace Cydrowin;
 
 defined( 'ABSPATH' ) || exit;
 
-// This installation is a catalogue only. The browser's basket is independent of WC.
+// The site manages its own basket. Keep the standard checkout and real gateways off.
 foreach ( [ 'woocommerce_is_purchasable', 'woocommerce_variation_is_purchasable',
     'woocommerce_add_to_cart_validation', 'woocommerce_allow_tracking', 'xmlrpc_enabled' ] as $hook ) {
     add_filter( $hook, '__return_false', PHP_INT_MAX );
@@ -70,12 +70,17 @@ add_action( 'woocommerce_admin_process_product_object', static function ( $produ
     }
 } );
 
+function local_orders_enabled() {
+    return wp_get_environment_type() === 'local' && defined( __NAMESPACE__ . '\\LOCAL_ORDERS' ) && LOCAL_ORDERS;
+}
+
 add_action( 'admin_notices', static function () {
     $screen = get_current_screen();
     if ( $screen && in_array( $screen->id, [ 'product', 'edit-product' ], true ) ) {
-        echo '<div class="notice notice-info"><p><strong>Cydrowin · Tryb katalogu.</strong> ';
+        echo '<div class="notice notice-info"><p><strong>Cydrowin</strong> · ';
         echo 'Zmień cenę brutto lub stan magazynowy i zapisz produkt. Zachowaj jego kod SKU. ';
-        echo 'Zamówienia i płatności są wyłączone. <a href="/sklep.html#wina" target="_blank" rel="noopener">Zobacz katalog</a></p></div>';
+        echo local_orders_enabled() ? 'Zamówienia i płatności są testowe. Wysyłka jest wyłączona. ' : 'Zamówienia i płatności są wyłączone. ';
+        echo '<a href="/sklep.html#wina" target="_blank" rel="noopener">Zobacz katalog</a></p></div>';
     }
 } );
 
@@ -120,6 +125,41 @@ add_action( 'load-edit.php', static function () {
     }, 10, 3 );
 } );
 
+// Test rates from dostawa.html in grosze. No parcel weight or dimensions in the catalogue yet.
+const FREE_SHIPPING = 100000;
+const DELIVERY = [
+    'pickup' => [ 'label' => 'Odbiór osobisty', 'online' => 0,    'cod' => 0 ],
+    'inpost' => [ 'label' => 'Kurier InPost',   'online' => 1300, 'cod' => 1500 ],
+    'dhl'    => [ 'label' => 'Kurier DHL 18+',   'online' => 1500, 'cod' => 1800 ],
+    'locker' => [ 'label' => 'Paczkomat InPost', 'online' => 1099, 'cod' => 1299 ],
+];
+
+// Use the very same eligibility and pricing rules when an order is submitted.
+function catalog_offer( $wine ) {
+    if ( ! $wine || ! $wine->is_type( 'simple' ) || $wine->get_status() !== 'publish' ) {
+        return null;
+    }
+    $sku = $wine->get_sku();
+    if ( ! $sku || $sku !== $wine->get_meta( '_cydrowin_seed_sku' )
+        || $wine->get_catalog_visibility() === 'hidden' || get_post_field( 'post_password', $wine->get_id() ) !== '' ) {
+        return null;
+    }
+    $price = $wine->get_price();
+    $stock = $wine->managing_stock() ? max( 0, (int) $wine->get_stock_quantity() ) : null;
+    if ( $wine->is_sold_individually() ) {
+        $stock = min( $stock ?? 1, 1 );
+    }
+    return [
+        'sku'       => $sku,
+        'price'     => $price === '' ? null : (int) round( (float) $price * 100 ),
+        'available' => $price !== '' && $wine->get_stock_status() === 'instock' && $stock !== 0,
+        'stock'     => $stock,
+        'vintage'   => (string) $wine->get_meta( '_cydrowin_vintage' ),
+        'alcohol'   => (string) $wine->get_meta( '_cydrowin_alcohol' ),
+        'volume'    => (string) $wine->get_meta( '_cydrowin_volume' ),
+    ];
+}
+
 add_action( 'rest_api_init', static function () {
     register_rest_route( 'cydrowin/v1', '/products', [
         'methods'             => \WP_REST_Server::READABLE,
@@ -130,24 +170,16 @@ add_action( 'rest_api_init', static function () {
             }
             $products = [];
             foreach ( wc_get_products( [ 'type' => 'simple', 'status' => 'publish', 'limit' => -1 ] ) as $wine ) {
-                $sku = $wine->get_sku();
-                if ( ! $sku || $sku !== $wine->get_meta( '_cydrowin_seed_sku' )
-                    || $wine->get_catalog_visibility() === 'hidden' || get_post_field( 'post_password', $wine->get_id() ) !== '' ) {
-                    continue;
+                $offer = catalog_offer( $wine );
+                if ( $offer ) {
+                    $products[] = $offer;
                 }
-                $price = $wine->get_price();
-                $stock = $wine->managing_stock() ? max( 0, (int) $wine->get_stock_quantity() ) : null;
-                $products[] = [
-                    'sku'       => $sku,
-                    'price'     => $price === '' ? null : (int) round( (float) $price * 100 ),
-                    'available' => $price !== '' && $wine->get_stock_status() === 'instock' && $stock !== 0,
-                    'stock'     => $stock,
-                    'vintage'   => (string) $wine->get_meta( '_cydrowin_vintage' ),
-                    'alcohol'   => (string) $wine->get_meta( '_cydrowin_alcohol' ),
-                    'volume'    => (string) $wine->get_meta( '_cydrowin_volume' ),
-                ];
             }
-            $response = new \WP_REST_Response( [ 'currency' => 'PLN', 'products' => $products ] );
+            $data = [ 'currency' => 'PLN', 'products' => $products ];
+            if ( local_orders_enabled() ) {
+                $data['checkout'] = [ 'delivery' => DELIVERY, 'freeShipping' => FREE_SHIPPING ];
+            }
+            $response = new \WP_REST_Response( $data );
             $response->header( 'Cache-Control', 'no-store' );
             return $response;
         },

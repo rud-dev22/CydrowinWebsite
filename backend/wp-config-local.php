@@ -22,6 +22,8 @@ define( 'WP_SITEURL', WP_HOME );
 define( 'WP_ENVIRONMENT_TYPE', 'local' );
 define( 'WP_DEBUG', false );
 define( 'WP_HTTP_BLOCK_EXTERNAL', true );
+// Permit only the PayU test API. All other external WordPress HTTP requests stay blocked.
+define( 'WP_ACCESSIBLE_HOSTS', 'secure.snd.payu.com' );
 define( 'DISALLOW_FILE_MODS', true );
 define( 'DISABLE_WP_CRON', true );
 define( 'WP_MEMORY_LIMIT', '256M' );

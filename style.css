@@ -37,12 +37,12 @@ html.age-check-required,
   overflow: hidden;
 }
 
-.age-check-required body > :not(.age-gate):not(.cookie-settings) {
+.age-check-required body> :not(.age-gate):not(.cookie-settings) {
   visibility: hidden;
   pointer-events: none;
 }
 
-.age-check-required:has(.age-gate:modal) body > :not(.age-gate):not(.cookie-settings) {
+.age-check-required:has(.age-gate:modal) body> :not(.age-gate):not(.cookie-settings) {
   visibility: visible;
 }
 
@@ -452,8 +452,8 @@ nav ul {
   }
 
   #main-nav a:hover {
-  color: var(--brand);
-}
+    color: var(--brand);
+  }
 
   #main-nav a:focus-visible {
     outline-offset: -3px;
@@ -467,6 +467,7 @@ nav ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .nav-ready #main-nav,
   .nav-toggle__icon,
   .nav-toggle__icon::before,
@@ -1365,7 +1366,8 @@ nav ul {
   background: var(--accent);
   color: var(--bg);
   transition: background-color 0.3s ease;
-  box-shadow: 0 6px 14px var(--bgDrk);
+  /* box-shadow: 0 6px 14px var(--bgDrk); */
+  box-shadow: 0 3px 6px var(--accentDrk);
 
   display: block;
   margin-inline: auto 0;
@@ -1711,7 +1713,7 @@ footer {
   padding-left: 0.65rem;
 }
 
-.privacy-list li + li {
+.privacy-list li+li {
   margin-top: 1.5rem;
 }
 
@@ -1746,6 +1748,7 @@ footer {
 }
 
 @media (max-width: 900px) {
+
   .heroShop--privacy,
   .heroShop--terms,
   .heroShop--delivery {
@@ -1828,7 +1831,7 @@ footer {
   padding-block: 0.25rem;
 }
 
-.terms-section + .terms-section {
+.terms-section+.terms-section {
   margin-top: 3.5rem;
 }
 
@@ -1854,7 +1857,7 @@ footer {
   padding-left: 0.5rem;
 }
 
-.terms-section li + li {
+.terms-section li+li {
   margin-top: 1.25rem;
 }
 
@@ -1862,11 +1865,11 @@ footer {
   color: var(--brand);
 }
 
-.terms-section li li + li {
+.terms-section li li+li {
   margin-top: 0.5rem;
 }
 
-.terms-section li > :last-child {
+.terms-section li> :last-child {
   margin-bottom: 0;
 }
 
@@ -3100,7 +3103,7 @@ input[type=number] {
   }
 
   .food--apple-pie {
-  --food-base-y: 9%;
+    --food-base-y: 9%;
   }
 
   .food--chili {

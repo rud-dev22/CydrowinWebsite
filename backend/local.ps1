@@ -169,6 +169,7 @@ extension=zip
 extension=sodium
 date.timezone=Europe/Warsaw
 memory_limit=512M
+max_execution_time=120
 upload_max_filesize=16M
 post_max_size=20M
 display_errors=Off
@@ -178,6 +179,8 @@ opcache.enable_cli=1
 "@)
 Copy-Item -LiteralPath "$PSScriptRoot\wp-config-local.php" -Destination "$wp\wp-config.php"
 Copy-Item -LiteralPath "$PSScriptRoot\cydrowin-catalog.php" -Destination "$wp\wp-content\mu-plugins\cydrowin-catalog.php"
+Copy-Item -LiteralPath "$PSScriptRoot\cydrowin-orders.php" -Destination "$wp\wp-content\mu-plugins\cydrowin-orders.php"
+Copy-Item -LiteralPath "$PSScriptRoot\cydrowin-payu.php" -Destination "$wp\wp-content\mu-plugins\cydrowin-payu.php"
 Start-LocalDatabase
 if ($Action -eq 'Setup') {
     $env:CYDROWIN_PROJECT = $project
@@ -195,10 +198,12 @@ if ($Action -eq 'Setup') {
 Start-LocalProcess $php @('-c', "`"$root\php.ini`"", '-S', '127.0.0.1:18780', '-t', "`"$root\www`"", "`"$PSScriptRoot\local-router.php`"")
 Start-Sleep -Milliseconds 500
 if (!(Get-LocalProcess 'php')) { throw "Serwer nie dziala. Zobacz $root\php.log" }
-$catalog = & curl.exe --max-time 30 --retry 2 --retry-connrefused -fsS "$url/zaplecze/?rest_route=/cydrowin/v1/products" | ConvertFrom-Json
+# A cold WordPress and WooCommerce load on Windows can take more than 30 s.
+$catalog = & curl.exe --max-time 125 --retry 2 --retry-connrefused -fsS "$url/zaplecze/?rest_route=/cydrowin/v1/products" | ConvertFrom-Json
 if ($LASTEXITCODE -or $catalog.currency -ne 'PLN' -or $null -eq $catalog.products) {
     throw "Katalog nie odpowiada. Zobacz $root\php-errors.log"
 }
 Write-Output "Sklep: $url/sklep.html"
 Write-Output "Panel: $url/zaplecze/wp-admin/edit.php?post_type=product"
+Write-Output "Zamowienia testowe: $url/zaplecze/wp-admin/admin.php?page=wc-orders"
 Write-Output "Login: katalog. Haslo poczatkowe: $root\haslo-panelu.txt"

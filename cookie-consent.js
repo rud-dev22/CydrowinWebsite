@@ -247,7 +247,7 @@
             ? "Ustawienia działają na tej stronie. Przeglądarka nie pozwoliła ich zapamiętać na kolejną wizytę."
             : "Zapisano ustawienia prywatności. Możesz je zmienić przyciskiem z\u00a0ciasteczkiem.";
         status.hidden = false;
-        statusTimeout = window.setTimeout(fadeStatus, 6000);
+        statusTimeout = window.setTimeout(fadeStatus, storageFailed ? 6000 : 3000);
     }
 
     document.addEventListener("click", (event) => {
