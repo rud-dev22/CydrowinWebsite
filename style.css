@@ -2363,7 +2363,7 @@ footer {
   position: absolute;
   inset: calc(-1 * var(--product-parallax-bleed)) 0;
   z-index: -1;
-  background-image: url("assets/aperitif-hd.jpg");
+  background-image: url("assets/aperitif-hd.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -2386,11 +2386,11 @@ footer {
 }
 
 .product-page--aronia main::before {
-  background-image: url("assets/degustacja-hd.jpg");
+  background-image: url("assets/degustacja-hd.png");
 }
 
 .product-page--borowka main::before {
-  background-image: url("assets/piknik.jpg");
+  background-image: url("assets/piknik-hd.png");
 }
 
 .product-page--czerwonaPorzeczka main::before {
@@ -2402,7 +2402,7 @@ footer {
 }
 
 .product-page--wieloowocowe main::before {
-  background-image: url("assets/spotkanie-hd.jpg");
+  background-image: url("assets/spotkanie-hd.png");
 }
 
 .product-page footer {
