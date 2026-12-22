@@ -60,7 +60,7 @@
   max-height: calc(100dvh - var(--cookie-banner-bottom) - max(16px, env(safe-area-inset-top)));
   margin-inline: auto;
   padding: 1.5rem;
-  border: 1px solid var(--accent);
+  border: none;
   border-radius: 1.25rem;
   background: var(--bg);
   box-shadow: 0 12px 48px #48242433;
@@ -145,7 +145,7 @@ html.cookie-settings-open,
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 1.2rem clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--accent);
+  border: none;
   border-radius: 1.5rem;
   background: var(--bg);
   box-shadow: 0 24px 80px #30161640;
@@ -194,26 +194,20 @@ html.cookie-settings-open,
   box-sizing: border-box;
   display: grid;
   place-items: center;
+  flex: none;
   width: 44px;
   height: 44px;
-  border: 1px solid transparent;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   color: var(--brand);
   background: transparent;
-  font: inherit;
-  font-size: 1.75rem;
-  line-height: 1;
   cursor: pointer;
-  transition: border-color 0.3s ease;
+  transition: var(--icon-hover-transition);
 }
 
 .cookie-settings__close:hover {
-  border-color: var(--accent);
-}
-
-.cookie-settings__close svg {
-  width: 22px;
-  height: 22px;
+  background-color: var(--icon-hover-bg);
 }
 
 .cookie-settings__intro {

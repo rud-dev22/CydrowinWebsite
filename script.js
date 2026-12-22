@@ -494,13 +494,71 @@ if (foodRevealStates.length) {
     }
 }
 
-// quick-message
+// Contact form
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+    const fields = contactForm.querySelectorAll("input, textarea");
+    const submit = contactForm.querySelector('button[type="submit"]');
+    const label = submit.querySelector("strong");
+    const error = document.getElementById("contact-error");
+    const confirmation = document.getElementById("contact-confirmation");
 
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('contact-form');
-    form && form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        alert('Dziękujemy — wiadomość została wysłana.');
-        form.reset();
+    contactForm.addEventListener("input", (event) => {
+        event.target.setCustomValidity("");
+        error.hidden = true;
     });
-});
+
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (submit.disabled) return;
+
+        const data = {};
+        for (const field of fields) {
+            data[field.name] = field.value.trim();
+            if (!data[field.name]) field.setCustomValidity("Uzupełnij to pole.");
+        }
+        if (!contactForm.reportValidity()) return;
+
+        error.hidden = true;
+        submit.disabled = true;
+        label.textContent = "Wysyłanie…";
+        for (const field of fields) field.readOnly = true;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 30000);
+        let sent = false;
+        let failure = "Nie udało się potwierdzić wysyłki. Spróbuj ponownie za chwilę.";
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                mode: "same-origin",
+                credentials: "omit",
+                redirect: "error",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+                signal: controller.signal
+            });
+            if (response.status === 422) {
+                failure = "Sprawdź dane w formularzu, w tym adres e-mail.";
+            } else if (response.status === 200) {
+                const result = await response.json();
+                sent = result?.sent === true;
+            }
+        } catch {
+            // A network error or invalid response leaves the message available for retry.
+        } finally {
+            clearTimeout(timeout);
+            for (const field of fields) field.readOnly = false;
+            submit.disabled = false;
+            label.textContent = "Wyślij wiadomość";
+        }
+
+        if (!sent) {
+            error.querySelector("span").textContent = failure;
+            error.hidden = false;
+            return;
+        }
+        contactForm.reset();
+        submit.focus({ preventScroll: true });
+        confirmation.showModal();
+    });
+}

@@ -5,10 +5,18 @@
 1. Po ponownym uruchomieniu komputera otwórz PowerShell w katalogu projektu i wykonaj `.\backend\local.ps1 Start`.
 2. Otwórz [Produkty w panelu WooCommerce](http://127.0.0.1:18780/zaplecze/wp-admin/edit.php?post_type=product). Login to `katalog`. Początkowe hasło znajduje się w pliku `%USERPROFILE%\AppData\Local\Cydrowin\Katalog\haslo-panelu.txt`. Po zmianie hasła w panelu plik nie aktualizuje się automatycznie.
 3. Kliknij nazwę wina. W sekcji **Dane produktu → Ogólne** ustaw cenę brutto w złotych, rocznik, zawartość alkoholu w procentach i pojemność w litrach. Wpisuj same liczby, np. `11,5` i `0,75`.
-4. W zakładce **Magazyn** możesz ustawić dostępność lub włączyć śledzenie ilości i podać liczbę butelek. Początkowo każde z siedmiu win ma status „Na stanie” bez określonej liczby butelek.
+4. W zakładce **Magazyn** możesz ustawić dostępność lub włączyć śledzenie ilości i podać liczbę butelek. Początkowo każde wino ma status „Na stanie” bez określonej liczby butelek.
 5. Kliknij **Aktualizuj**, a następnie otwórz lub odśwież [sklep lokalny](http://127.0.0.1:18780/sklep.html#wina). Sprawdź również cenę na karcie wina i w koszyku.
 
-Zachowaj istniejące kody SKU. Każdy z nich odpowiada nazwie pliku HTML i zdjęcia. Przykładowo `jablko_slodkie` i `jablko_wytrawne` to dwa osobne produkty. Nazwy, opisy i zdjęcia widoczne na stronie nadal pochodzą z plików projektu. Nowe wino wymaga również utworzenia karty na stronie i powiązania jej z katalogiem.
+Zachowaj istniejące kody SKU. W nazwach plików zastąp podkreślenia z kodu SKU myślnikami. Na przykład produkt o kodzie `jablko_slodkie` ma kartę `jablko-slodkie.html` i zdjęcie `assets/jablko-slodkie.png`. Nazwy, opisy i zdjęcia widoczne na stronie nadal pochodzą z plików projektu. Nowe wino wymaga również utworzenia karty na stronie i powiązania jej z katalogiem.
+
+## Formularz kontaktowy
+
+Umieść `contact.php` obok `index.html` na serwerze z PHP i działającą funkcją `mail()`. Serwer pocztowy musi zezwalać na wysyłkę z adresu `biuro@cydrowin.pl`. Wiadomości trafiają na ten sam adres. Pole `Reply-To` zawiera adres osoby, która wypełniła formularz.
+
+Formularz działa niezależnie od WordPressa. Lokalny router obsługuje `/contact.php`, ale skrypt `local.ps1` nie instaluje serwera pocztowego. Na hostingu statycznym lub bez skonfigurowanej poczty formularz pokaże błąd i zachowa wpisaną treść. Po przyjęciu wiadomości przez usługę pocztową pojawi się potwierdzenie. Ostateczne doręczenie do skrzynki można sprawdzić w poczcie biura.
+
+Polecenie `php backend/tests/contact.php` sprawdza poprawność danych, adresy i obsługę wyniku wysyłki bez połączenia z serwerem pocztowym.
 
 ## Jak przetestować zamówienie
 
@@ -39,7 +47,7 @@ Polecenie `php backend/tests/payu.php` sprawdza obsługę statusów i odrzucanie
 
 ### Zakres symulacji
 
-Stawki z `dostawa.html` znajdują się w `DELIVERY` i `FREE_SHIPPING` w pliku `cydrowin-catalog.php` w groszach. Katalog przekazuje je formularzowi, a serwer stosuje je przy zapisie. Symulacja pomija wagę, rozmiar paczki i dopłatę za obsługę 18+. Kod Paczkomatu sprawdzamy tylko pod kątem formatu. Sklep nie łączy się z przewoźnikami ani pocztą.
+Stawki z `dostawa.html` znajdują się w `DELIVERY` i `FREE_SHIPPING` w pliku `cydrowin-catalog.php` w groszach. Katalog przekazuje je formularzowi, a serwer stosuje je przy zapisie. Symulacja pomija wagę, rozmiar paczki i dopłatę za obsługę 18+. Kod Paczkomatu sprawdzamy tylko pod kątem formatu. Zamówienia testowe nie uruchamiają wysyłki e-maili ani połączeń z przewoźnikami.
 
 Test nie uruchamia realizacji, wystawiania dokumentów, weryfikacji wieku odbiorcy ani zmian stanów magazynowych. Przed sprzedażą trzeba osobno ustalić warunki dostarczania alkoholu, obsługę płatności, weryfikację wieku, pakowanie i stawki dla różnych przesyłek. Nie przenoś lokalnych zamówień ani testowej wtyczki do produkcji.
 
@@ -76,4 +84,4 @@ Strona działa pod adresem `127.0.0.1:18780`, a osobny proces MySQL nasłuchuje 
 
 Katalog zwraca ceny w groszach. Ukryte i nieopublikowane wina są niedostępne. Jeśli stan spadnie poniżej wybranej liczby butelek, koszyk zachowa wybór i poprosi o korektę. Awaria katalogu wyłącza dodawanie i ukrywa niepotwierdzoną sumę. Koszyk nadal jest lokalny dla przeglądarki i nie rezerwuje stanu magazynowego.
 
-Środowisko służy wyłącznie do pracy lokalnej. Wtyczka `cydrowin-orders.php` przyjmuje testy z formularza pod adresem `http://127.0.0.1:18780`. Zwykła kasa WooCommerce, rzeczywiste płatności, wysyłka wiadomości, automatyczne aktualizacje i zadania cykliczne WordPressa są wyłączone. Z resetu hasła przez e-mail i zaplanowanych zmian cen nie należy korzystać w tej konfiguracji.
+Środowisko służy wyłącznie do pracy lokalnej. Wtyczka `cydrowin-orders.php` przyjmuje testy z formularza pod adresem `http://127.0.0.1:18780`. Zwykła kasa WooCommerce, rzeczywiste płatności, wysyłka wiadomości przez WordPress, automatyczne aktualizacje i zadania cykliczne WordPressa są wyłączone. Z resetu hasła przez e-mail i zaplanowanych zmian cen nie należy korzystać w tej konfiguracji.

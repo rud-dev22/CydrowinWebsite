@@ -107,8 +107,8 @@
         <section class="news" id="aktualnosci">
             <div class="news-list">
                 <article class="news-card">
-                    <a class="news-card__media" href="artykul_cydr.html" aria-label="Czytaj artykuł: Cydr — jabłkowy smak i tradycja">
-                        <img class="news-card__frame" src="assets/jablko_ramka.png" alt="">
+                    <a class="news-card__media" href="artykul-cydr.html" aria-label="Czytaj artykuł: Cydr — jabłkowy smak i tradycja">
+                        <img class="news-card__frame" src="assets/jablko-ramka.png" alt="">
                         <img class="news-card__image" src="assets/jablko.jpg" alt="Cydr — jabłkowy smak i tradycja">
                     </a>
                     <div class="news-card__body">
@@ -120,7 +120,7 @@
                         </div>
                         <div class="news-card__footer">
                             <time datetime="2021-09-28">28 września 2021</time>
-                            <a class="button news-card__button" href="artykul_cydr.html" aria-label="Czytaj dalej: Cydr — jabłkowy smak i tradycja">Czytaj dalej…</a>
+                            <a class="button news-card__button" href="artykul-cydr.html" aria-label="Czytaj dalej: Cydr — jabłkowy smak i tradycja">Czytaj dalej…</a>
                         </div>
                     </div>
                 </article>
@@ -128,8 +128,8 @@
                 <hr class="news-separator">
 
                 <article class="news-card news-card--reverse">
-                    <a class="news-card__media" href="artykul_aronia.html" aria-label="Czytaj artykuł: Aronia to niedoceniony owoc">
-                        <img class="news-card__frame" src="assets/aronia_ramka.png" alt="">
+                    <a class="news-card__media" href="artykul-aronia.html" aria-label="Czytaj artykuł: Aronia to niedoceniony owoc">
+                        <img class="news-card__frame" src="assets/aronia-ramka.png" alt="">
                         <img class="news-card__image" src="assets/aronia.jpg" alt="Aronia to niedoceniony owoc">
                     </a>
                     <div class="news-card__body">
@@ -141,7 +141,7 @@
                         </div>
                         <div class="news-card__footer">
                             <time datetime="2021-07-12">12 lipca 2021</time>
-                            <a class="button news-card__button" href="artykul_aronia.html" aria-label="Czytaj dalej: Aronia to niedoceniony owoc">Czytaj dalej…</a>
+                            <a class="button news-card__button" href="artykul-aronia.html" aria-label="Czytaj dalej: Aronia to niedoceniony owoc">Czytaj dalej…</a>
                         </div>
                     </div>
                 </article>
@@ -268,19 +268,22 @@
                         </section>
                     </div>
                     <div class="quick-message">
-                        <form id="contact-form" action="#" method="post">
+                        <form id="contact-form" action="contact.php" method="post">
                             <label>
                                 <p>Imię i nazwisko</p>
-                                <input type="text" name="name">
+                                <input type="text" name="name" autocomplete="name" maxlength="100" required>
                             </label>
                             <label>
                                 <p>Adres e-mail</p>
-                                <input type="email" name="email">
+                                <input type="email" name="email" autocomplete="email" maxlength="254" required>
                             </label>
                             <label>
                                 <p>Wiadomość</p>
-                                <textarea name="message" rows="8"></textarea>
+                                <textarea name="message" rows="8" maxlength="5000" required></textarea>
                             </label>
+                            <p id="contact-error" role="alert" hidden>
+                                <span></span> Możesz też napisać na <a href="mailto:biuro@cydrowin.pl">biuro@cydrowin.pl</a>.
+                            </p>
                             <button type="submit"><strong>Wyślij wiadomość</strong></button>
                         </form>
                     </div>
@@ -288,6 +291,13 @@
             </div>
         </section>
     </main>
+
+    <dialog class="contact-confirmation" id="contact-confirmation" aria-labelledby="contact-confirmation-message">
+        <p id="contact-confirmation-message">Dziękujemy — wiadomość została wysłana.</p>
+        <form method="dialog">
+            <button type="submit">OK</button>
+        </form>
+    </dialog>
 
     <footer>
         <div class="container footer-main">
@@ -331,10 +341,10 @@
             </div>
         </div>
         <nav class="container footer-subpages" aria-label="Linki w stopce">
-            <a href="polityka_prywatnosci.html">
+            <a href="polityka-prywatnosci.html">
                 <p>Polityka prywatności</p>
             </a>
-            <a href="regulamin_sklepu.html">
+            <a href="regulamin-sklepu.html">
                 <p>Regulamin sklepu</p>
             </a>
             <a href="dostawa.html">

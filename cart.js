@@ -12,6 +12,9 @@
         aronia: { name: "Aronia", style: "Czerwone wytrawne", price: 4000 },
         borowka_amerykanska: { name: "Borówka amerykańska", style: "Czerwone półwytrawne", price: 5000 },
         czerwona_porzeczka: { name: "Czerwona porzeczka", style: "Różowe słodkie", price: 4000 },
+        czarna_porzeczka: { name: "Czarna porzeczka", style: "Czerwone półsłodkie", price: 4500 },
+        wisnia_slodka: { name: "Wiśnia", style: "Czerwone słodkie", price: 4300 },
+        wisnia_polwytrawna: { name: "Wiśnia", style: "Czerwone półwytrawne", price: 4300 },
         sliwka: { name: "Śliwka", style: "Czerwone słodkie", price: 4300 },
         wieloowocowe: { name: "Wieloowocowe", style: "Czerwone słodkie", price: 4500 },
         jablko_slodkie: { name: "Jabłko", style: "Białe słodkie", price: 4000 }
@@ -27,12 +30,13 @@
     let catalogState = "ready";
     let offers = {};
     let checkoutConfig = null;
-    const checkout = window.createCheckout?.({ ordersUrl, wines, price, openCart, refreshCatalog, clearOrderedCart });
-    if (!catalogUrl) {
-        for (const [id, wine] of Object.entries(wines)) {
+    for (const [id, wine] of Object.entries(wines)) {
+        wine.slug = id.replaceAll("_", "-");
+        if (!catalogUrl) {
             offers[id] = { price: wine.price, available: true, stock: null, volume: "0,75" };
         }
     }
+    const checkout = window.createCheckout?.({ ordersUrl, wines, price, openCart, refreshCatalog, clearOrderedCart });
 
     function parseCatalog(data) {
         if (data?.currency !== "PLN" || !Array.isArray(data.products)) throw new Error("Invalid catalogue");
@@ -232,8 +236,8 @@
             row.dataset.product = id;
             row.innerHTML = `
                 <div class="cart-info">
-                    <a href="${id}.html" class="cart-name" aria-label="${label}">
-                        <span class="cart-photo"><img src="assets/${id}.png" alt=""></span>
+                    <a href="${wine.slug}.html" class="cart-name" aria-label="${label}">
+                        <span class="cart-photo"><img src="assets/${wine.slug}.png" alt=""></span>
                         ${wine.name}
                     </a>
                     <p class="cart-style"></p>
@@ -365,9 +369,16 @@
         return offer.price % 100 ? price(offer.price) : `${(offer.price / 100).toLocaleString("pl-PL")} zł`;
     }
 
+    function renderParameter(selector, value) {
+        const field = document.querySelector(selector);
+        field.textContent = value || "—";
+        const row = field.closest(".product-parameter");
+        if (row) row.hidden = !value;
+    }
+
     function renderCatalog() {
-        for (const id of Object.keys(wines)) {
-            document.querySelectorAll(`a[href="${id}.html"] .product-price`).forEach((el) => {
+        for (const [id, wine] of Object.entries(wines)) {
+            document.querySelectorAll(`a[href="${wine.slug}.html"] .product-price`).forEach((el) => {
                 el.classList.toggle("unavailable", !limitFor(id));
                 el.textContent = limitFor(id) ? cardPrice(offers[id]) : availability(id);
             });
@@ -376,9 +387,9 @@
             const offer = offers[form.dataset.product];
             document.querySelector(".product-parameters .price span").textContent = cardPrice(offer);
             if (catalogUrl) {
-                document.querySelector("[data-volume]").textContent = offer?.volume ? `${offer.volume} l` : "—";
-                document.querySelector("[data-alcohol]").textContent = offer?.alcohol ? `${offer.alcohol}%` : "—";
-                document.querySelector("[data-vintage]").textContent = offer?.vintage || "—";
+                renderParameter("[data-volume]", offer?.volume && `${offer.volume} l`);
+                renderParameter("[data-alcohol]", offer?.alcohol && `${offer.alcohol}%`);
+                renderParameter("[data-vintage]", offer?.vintage);
             }
         }
         updateSummary();

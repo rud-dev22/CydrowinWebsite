@@ -49,7 +49,7 @@ function createCheckout({ ordersUrl, wines, price, openCart, refreshCatalog, cle
             const row = document.createElement("li");
             row.className = "checkout-item";
             row.innerHTML = '<img alt=""><div><b></b><small></small><small class="unit"></small></div><strong></strong>';
-            row.querySelector("img").src = `assets/${sku}.png`;
+            row.querySelector("img").src = `assets/${wine.slug}.png`;
             row.querySelector("b").textContent = wine.name;
             const volume = basket.offers[sku]?.volume;
             row.querySelector("small").textContent = wine.style + (volume ? " · " + volume + " l" : "");

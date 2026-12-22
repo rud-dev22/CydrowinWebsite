@@ -2,6 +2,8 @@
   --brand: #892631;
   --brandDrk: #75212a;
   --brandLgt: #964750;
+  --icon-hover-bg: #8926310e;
+  --icon-hover-transition: background-color 160ms;
   --bg: #fef9f3;
   --bgDrk: #fef0d6ff;
   --text: #515151;
@@ -50,7 +52,7 @@ html.age-check-required,
   display: none;
 }
 
-.age-check-required .age-gate[open] {
+.age-check-required:not(.age-check-pending) .age-gate[open] {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -77,16 +79,20 @@ html.age-check-required,
   background: transparent;
 }
 
-.age-gate__panel {
+.age-gate__panel,
+.contact-confirmation {
   box-sizing: border-box;
+  border: none;
+  border-radius: 1.5rem;
+  background: var(--bg);
+  box-shadow: 0 1.25rem 4rem #75212a0d;
+}
+
+.age-gate__panel {
   min-width: 0;
   width: min(100%, 36rem);
   margin: auto;
   padding: clamp(1.5rem, 5vw, 3.5rem);
-  border: 1px solid var(--accent);
-  border-radius: 1.5rem;
-  background: var(--bg);
-  box-shadow: 0 1.25rem 4rem #75212a0d;
 }
 
 .age-gate__logo {
@@ -131,7 +137,8 @@ html.age-check-required,
   margin-top: 2rem;
 }
 
-.age-gate__button {
+.age-gate__button,
+.contact-confirmation button {
   box-sizing: border-box;
   width: 100%;
   min-height: 3.25rem;
@@ -147,7 +154,8 @@ html.age-check-required,
   transition: background-color 0.3s ease
 }
 
-.age-gate__button:hover {
+.age-gate__button:hover,
+.contact-confirmation button:hover {
   background: var(--brandDrk);
 }
 
@@ -160,7 +168,8 @@ html.age-check-required,
   background: var(--bgDrk);
 }
 
-.age-gate__button:focus-visible {
+.age-gate__button:focus-visible,
+.contact-confirmation button:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 4px;
 }
@@ -216,15 +225,20 @@ header {
   height: 44px;
   padding: 10px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 50%;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  transition: var(--icon-hover-transition), color 0.3s ease;
 }
 
 .nav-toggle:hover {
   color: var(--brandLgt);
-  transition: color 0.3s ease;
+}
+
+.nav-toggle[aria-expanded="true"]:hover {
+  color: var(--brand);
+  background-color: var(--icon-hover-bg);
 }
 
 .nav-toggle:focus-visible {
@@ -1328,6 +1342,21 @@ nav ul {
   min-width: 0;
 }
 
+.contact-confirmation {
+  padding: clamp(1.5rem, 5vw, 2rem);
+  color: var(--text);
+  text-align: center;
+}
+
+.contact-confirmation::backdrop {
+  background: rgb(28 19 18 / 40%);
+}
+
+.contact-confirmation p {
+  margin: 0 0 1.5rem;
+  line-height: 1.65;
+}
+
 .contact form {
   width: 100%;
 }
@@ -1374,8 +1403,22 @@ nav ul {
   margin-top: clamp(2rem, 5vw, 4rem);
 }
 
-.contact button[type="submit"]:hover {
+.contact button[type="submit"]:enabled:hover {
   background-color: var(--accentDrk)
+}
+
+.contact button[type="submit"]:disabled {
+  cursor: wait;
+}
+
+#contact-error {
+  color: var(--brand);
+  line-height: 1.5;
+}
+
+#contact-error a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .contact form label p {
@@ -1470,6 +1513,12 @@ footer {
   font-size: clamp(0.85rem, 1.2vw, 0.95rem);
   line-height: 1.4;
   color: #dcd7d1;
+}
+
+.cydrowin-text small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .footer-subpages {
@@ -2302,11 +2351,35 @@ footer {
 .product-image {
   display: block;
   margin-inline: auto;
-  max-height: 100%;
-  width: 4rem;
+  height: 17.25rem;
+  width: auto;
   object-fit: contain;
   transform: translateY(0);
   transition: transform 0.5s ease;
+}
+
+:is(.product-thumbnail, .product-visual) > img:is(
+  [src$="/jablko-slodkie.png"],
+  [src$="/czerwona-porzeczka.png"],
+  [src$="/borowka-amerykanska.png"],
+  [src$="/aronia.png"],
+  [src$="/wisnia-polwytrawna.png"],
+  [src$="/wisnia-slodka.png"],
+  [src$="/czarna-porzeczka.png"]
+) {
+  filter: contrast(0.74) brightness(1.24);
+}
+
+.product-thumbnail:has(> img:is(
+  [src$="/jablko-slodkie.png"],
+  [src$="/czerwona-porzeczka.png"],
+  [src$="/borowka-amerykanska.png"],
+  [src$="/aronia.png"],
+  [src$="/wisnia-polwytrawna.png"],
+  [src$="/wisnia-slodka.png"],
+  [src$="/czarna-porzeczka.png"]
+)) {
+  background: radial-gradient(ellipse 6rem 50%, rgb(255 254 246 / 95%), transparent);
 }
 
 .product:hover .product-image {
@@ -2397,6 +2470,30 @@ footer {
   background-image: url("assets/kwiaty.jpg");
 }
 
+.product-page--wisnia {
+  --product-photo: url("assets/kwitnaca-wisnia.jpg");
+  --photo-top: -34vw;
+  --photo-ratio: 1;
+}
+
+.product-page--czarnaPorzeczka {
+  --product-photo: url("assets/krzew-czarnej-porzeczki.jpg");
+  --photo-top: -56vw;
+  --photo-ratio: 3 / 4;
+}
+
+/* Frame the fruit and flowers above the card regardless of the page height. */
+:is(.product-page--wisnia, .product-page--czarnaPorzeczka) main {
+  background: var(--product-photo) center / cover;
+}
+
+:is(.product-page--wisnia, .product-page--czarnaPorzeczka) main::before {
+  inset-block: var(--photo-top) auto;
+  aspect-ratio: var(--photo-ratio);
+  background-image: var(--product-photo);
+  mask-image: linear-gradient(black 60%, transparent);
+}
+
 .product-page--sliwka main::before {
   background-image: url("assets/sliwa.jpg");
 }
@@ -2459,11 +2556,10 @@ footer {
 
 .product-page-content .product-visual img {
   position: relative;
-  max-height: 100%;
-  width: 7rem;
+  height: 30rem;
+  width: auto;
   object-fit: contain;
   margin: 0;
-
   animation-name: bootleAnimation;
   animation-duration: 1.5s;
 }
@@ -2558,6 +2654,15 @@ footer {
 .product-parameters .text {
   line-height: 1.75;
   font-size: 1.2rem;
+}
+
+.product-parameter:not([hidden]) {
+  display: block;
+}
+
+.product-parameter strong::before {
+  content: "•";
+  margin-right: 0.75rem;
 }
 
 .product-specific-informations .price {
@@ -2905,13 +3010,12 @@ input[type=number] {
 .food-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
+  align-items: start;
   gap: clamp(1rem, 4vw, 2rem);
   margin: 0 1rem 0 1rem;
 }
 
 .food {
-  --food-base-y: 0px;
   display: grid;
   gap: 0.6rem;
   justify-items: center;
@@ -2919,92 +3023,6 @@ input[type=number] {
   width: 100%;
   margin: 0 0 2rem 0;
   text-align: center;
-  translate: 0 var(--food-base-y);
-}
-
-.food--shrimp {
-  --food-base-y: 12.5%;
-}
-
-.food--steak {
-  --food-base-y: 15%;
-}
-
-.food--ripened-cheese {
-  --food-base-y: 15%;
-}
-
-.food-image .salad {
-  translate: 0 5px;
-}
-
-.food-image .ripened-cheese {
-  translate: 0 5px;
-}
-
-.food-image .chili {
-  translate: 0 4px;
-}
-
-.food-image .pasta {
-  translate: 0 9px;
-}
-
-.food-image .blue-cheese {
-  translate: 0 9px;
-}
-
-.food--tartelette .food-image svg {
-  translate: 0 6px;
-}
-
-.food-image .apple-pie {
-  object-fit: contain;
-  translate: 0 2px;
-}
-
-.food--mushroom {
-  --food-base-y: 16%;
-}
-
-.food--duck {
-  --food-base-y: 16%;
-}
-
-.food--dessert {
-  --food-base-y: 18%;
-}
-
-.food--salad {
-  --food-base-y: 16%;
-}
-
-.food--chili {
-  --food-base-y: 24%;
-}
-
-.food--dessert {
-  --food-base-y: 13%;
-}
-
-.food--chocolate {
-  --food-base-y: 16.25%;
-}
-
-.food--pie {
-  --food-base-y: -2.25%;
-}
-
-.food--apple-pie {
-  --food-base-y: 5%;
-}
-
-.food--tartelette {
-  --food-base-y: 15%;
-}
-
-.food--blue-cheese {
-  --food-base-y: 15%;
 }
 
 .food-list.food-list--revealing .food {
@@ -3032,11 +3050,12 @@ input[type=number] {
   height: clamp(4.25rem, 11vw, 6rem);
 }
 
+/* Each icon has the same frame and a small inset above the first stroke. */
 .food-image svg,
 .food-image img {
-  max-width: min(100%, 5rem);
-  max-height: 100%;
-  height: auto;
+  width: min(100%, 4.875rem);
+  height: 3.25rem;
+  object-fit: contain;
 }
 
 .food-image svg :is(path, rect, line, circle, ellipse, polyline, polygon) {
@@ -3091,55 +3110,15 @@ input[type=number] {
   .recommendations-title {
     margin-bottom: 2.2rem;
   }
-
-  .food--chili {
-    --food-base-y: 16%;
-  }
-}
-
-@media (max-width: 700px) {
-  .food-image .apple-pie {
-    translate: 0 -12%;
-  }
-
-  .food--apple-pie {
-    --food-base-y: 9%;
-  }
-
-  .food--chili {
-    --food-base-y: 16%;
-  }
 }
 
 @media (max-width: 600px) {
   .food-list {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-
-  .food--shrimp,
-  .food--steak,
-  .food--ripened-cheese,
-  .food--mushroom,
-  .food--duck,
-  .food--dessert,
-  .food--salad,
-  .food--chili,
-  .food--chocolate,
-  .food--pie,
-  .food--apple-pie,
-  .food--tartelette,
-  .food--blue-cheese {
-    --food-base-y: 0px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .recommendations-title {
     margin-bottom: 3.6rem;
-  }
-}
-
-@media (max-width: 350px) {
-  .food-list {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

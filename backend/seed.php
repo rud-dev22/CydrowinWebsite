@@ -23,6 +23,9 @@ $wines  = [
     'aronia'              => [ 'Aronia',              'czerwone wytrawne',    '40.00', '2024', '11' ],
     'borowka_amerykanska' => [ 'Borówka amerykańska', 'czerwone półwytrawne', '50.00', '2025', '13' ],
     'czerwona_porzeczka'  => [ 'Czerwona porzeczka',  'różowe słodkie',        '40.00', '2025', '12' ],
+    'czarna_porzeczka'    => [ 'Czarna porzeczka',    'czerwone półsłodkie',   '45.00', '2026', '12' ],
+    'wisnia_slodka'       => [ 'Wiśnia słodka',       'czerwone słodkie',      '43.00', '2026', '12' ],
+    'wisnia_polwytrawna'  => [ 'Wiśnia półwytrawna',  'czerwone półwytrawne',  '43.00', '2026', '12' ],
     'sliwka'              => [ 'Śliwka',              'czerwone słodkie',      '43.00', '2025', '12' ],
     'wieloowocowe'        => [ 'Wieloowocowe',        'czerwone słodkie',      '45.00', '2025', '11' ],
     'jablko_slodkie'      => [ 'Jabłko słodkie',      'białe słodkie',         '40.00', '2025', '11,5' ],
@@ -51,7 +54,7 @@ foreach ( $wines as $sku => [ $name, $style, $price, $vintage, $alcohol ] ) {
     $image_id = $find_import( 'attachment', $sku );
     if ( ! $image_id ) {
         // WordPress przenosi przekazany plik do biblioteki, dlatego importujemy kopię.
-        $file = "$sku.png";
+        $file = str_replace( '_', '-', $sku ) . '.png';
         $temp = wp_tempnam( $file );
         if ( ! $temp || ! copy( $assets . $file, $temp ) ) {
             if ( $temp ) {

@@ -26,7 +26,8 @@ add_filter( 'rest_endpoints', static function ( $routes ) {
 }, PHP_INT_MAX );
 add_action( 'template_redirect', static function () {
     $sku = is_singular( 'product' ) ? get_post_meta( get_queried_object_id(), '_cydrowin_seed_sku', true ) : '';
-    wp_safe_redirect( preg_match( '/^[a-z_]+$/D', $sku ) ? "/$sku.html" : '/sklep.html' );
+    $slug = preg_match( '/^[a-z_]+$/D', $sku ) ? str_replace( '_', '-', $sku ) : 'sklep';
+    wp_safe_redirect( "/$slug.html" );
     exit;
 }, 0 );
 

@@ -14,6 +14,8 @@
     let decision = readDecision();
     // Runs in the head so a confirmed visitor does not see the gate between pages.
     root.classList.toggle("age-check-required", decision !== "accepted");
+    // Hide the static fallback until the dialog is ready for interaction.
+    root.classList.add("age-check-pending");
 
     document.addEventListener("DOMContentLoaded", () => {
         const gate = document.getElementById("age-gate");
@@ -85,6 +87,7 @@
             renderGate();
         });
 
+        root.classList.remove("age-check-pending");
         renderGate();
     }, { once: true });
 })();

@@ -17,6 +17,10 @@ if ( str_contains( $path, '..' ) || preg_match( '~[\\\\:\x00-\x1f]~', $path ) ) 
 if ( str_starts_with( $path, '/zaplecze/' ) ) {
     return false;
 }
+if ( $path === '/contact.php' ) {
+    require dirname( __DIR__ ) . '/contact.php';
+    return true;
+}
 if ( $path === '/' ) {
     $path = '/index.html';
 }
