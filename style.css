@@ -606,6 +606,12 @@ nav ul {
   color: var(--text);
 }
 
+.hero h1 span {
+  /* Keep the paragraph break from extending the selection past the slogan. */
+  display: inline-block;
+  overflow-x: clip;
+}
+
 @keyframes hero-slide-fade {
 
   0%,
@@ -3120,6 +3126,10 @@ input[type=number] {
 @media (max-width: 600px) {
   .food-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .food {
+    gap: 1rem;
   }
 
   .recommendations-title {
