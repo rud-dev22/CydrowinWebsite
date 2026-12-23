@@ -1,13 +1,13 @@
 Tło kart Wiśnia słodka i Wiśnia półwytrawna
 
-„A pink tree with lots of pink flowers” — Taisia Karaseva (@taisiat), Unsplash
-https://unsplash.com/photos/a-pink-tree-with-lots-of-pink-flowers-rYogR2sWhdc
-Fotografia kwitnącej wiśni w Hakone w Japonii, opublikowana 12 września 2024 r.
-Aparat Sony ILCE-7.
+„White and pink cherry blossom” — Vista Wei (@weista), Unsplash
+https://unsplash.com/photos/white-and-pink-cherry-blossom-alU6mqDHKFY
+Fotografia kwitnącej wiśni opublikowana 25 marca 2021 r.
+Aparat Canon EOS 70D.
 
 Unsplash License
 https://unsplash.com/license
 
-Plik kwitnaca-wisnia.jpg (2560 × 1707 px)
-https://images.unsplash.com/photo-1726176523695-07f65ff8966e?fit=max&w=2560&fm=jpg&q=86
+Plik kwitnaca-wisnia.jpg (2560 × 3840 px)
+https://images.unsplash.com/photo-1616638569796-0aa940580e02?fit=max&w=2560&fm=jpg&q=80
 Kadrowanie tła na stronie wykonuje CSS.

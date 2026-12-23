@@ -2472,8 +2472,8 @@ footer {
 
 .product-page--wisnia {
   --product-photo: url("assets/kwitnaca-wisnia.jpg");
-  --photo-top: -34vw;
-  --photo-ratio: 1;
+  --photo-top: -28vw;
+  --photo-ratio: 2 / 3;
 }
 
 .product-page--czarnaPorzeczka {
@@ -3045,17 +3045,22 @@ input[type=number] {
 
 .food-image {
   display: grid;
-  place-items: center;
+  /* Anchor different icon sizes to the top of the same centered row. */
+  grid-template-rows: 3.25rem;
+  align-content: center;
+  place-items: start center;
   color: var(--accentDrk);
   height: clamp(4.25rem, 11vw, 6rem);
 }
 
-/* Each icon has the same frame and a small inset above the first stroke. */
-.food-image svg,
-.food-image img {
+.food-image svg {
   width: min(100%, 4.875rem);
-  height: 3.25rem;
-  object-fit: contain;
+  height: 100%;
+}
+
+.food-image .apple-pie {
+  width: 4rem;
+  height: auto;
 }
 
 .food-image svg :is(path, rect, line, circle, ellipse, polyline, polygon) {
