@@ -1521,12 +1521,6 @@ footer {
   color: #dcd7d1;
 }
 
-.cydrowin-text small a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
 .footer-subpages {
   display: flex;
   flex-wrap: wrap;
@@ -2476,28 +2470,12 @@ footer {
   background-image: url("assets/kwiaty.jpg");
 }
 
-.product-page--wisnia {
-  --product-photo: url("assets/kwitnaca-wisnia.jpg");
-  --photo-top: -28vw;
-  --photo-ratio: 2 / 3;
+.product-page--wisnia main::before {
+  background-image: url("assets/kwitnaca-wisnia.jpg");
 }
 
-.product-page--czarnaPorzeczka {
-  --product-photo: url("assets/krzew-czarnej-porzeczki.jpg");
-  --photo-top: -56vw;
-  --photo-ratio: 3 / 4;
-}
-
-/* Frame the fruit and flowers above the card regardless of the page height. */
-:is(.product-page--wisnia, .product-page--czarnaPorzeczka) main {
-  background: var(--product-photo) center / cover;
-}
-
-:is(.product-page--wisnia, .product-page--czarnaPorzeczka) main::before {
-  inset-block: var(--photo-top) auto;
-  aspect-ratio: var(--photo-ratio);
-  background-image: var(--product-photo);
-  mask-image: linear-gradient(black 60%, transparent);
+.product-page--czarnaPorzeczka main::before {
+  background-image: url("assets/krzew-czarnej-porzeczki.jpg");
 }
 
 .product-page--sliwka main::before {
@@ -3037,7 +3015,7 @@ input[type=number] {
   will-change: opacity, transform;
 }
 
-.food-list.food-list--reveal-ready .food {
+.food-list.food-list--revealing .food.food-animated {
   transition:
     opacity 0.65s ease,
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3065,7 +3043,13 @@ input[type=number] {
 }
 
 .food-image .apple-pie {
-  width: 4rem;
+  width: 4.5rem;
+  height: auto;
+}
+
+.food-image .small-icon {
+  align-self: center;
+  width: min(100%, 4.125rem);
   height: auto;
 }
 
@@ -3120,6 +3104,12 @@ input[type=number] {
 
   .recommendations-title {
     margin-bottom: 2.2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .food-image .apple-pie {
+    margin-top: -0.5rem;
   }
 }
 

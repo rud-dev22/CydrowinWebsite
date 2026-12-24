@@ -63,6 +63,12 @@ if (navigationHeader && navigationToggle && mainNavigation) {
     setNavigationOpen(false);
 }
 
+for (const link of document.querySelectorAll(".footer-subpages a")) {
+    if (!link.hash && link.pathname === window.location.pathname) {
+        link.setAttribute("aria-current", "page");
+    }
+}
+
 const parallaxDisabledQuery = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
@@ -343,24 +349,22 @@ const foodRevealStates = foodLists
         isRevealing: false
     }))
     .filter(({ items }) => items.length > 0);
-let foodRevealFrame = null;
 let foodRevealObserver = null;
-let foodRevealReady = false;
 
 function revealFoodItems(elements, shouldAnimate = false, finalItemExtraDelay = 0) {
     elements.forEach((element, index) => {
-        const revealDelay = (index * foodRevealDelay)
-            + (index === elements.length - 1 ? finalItemExtraDelay : 0);
+        if (shouldAnimate) {
+            const revealDelay = (index * foodRevealDelay)
+                + (index === elements.length - 1 ? finalItemExtraDelay : 0);
 
-        element.style.setProperty("--food-reveal-delay", `${revealDelay}ms`);
+            element.style.setProperty("--food-reveal-delay", `${revealDelay}ms`);
+            element.classList.add("food-animated");
+        }
+
         element.classList.add("food-visible");
 
         if (foodRevealObserver) {
             foodRevealObserver.unobserve(element);
-        }
-
-        if (!shouldAnimate) {
-            element.style.removeProperty("--food-reveal-delay");
         }
     });
 }
@@ -443,17 +447,9 @@ function attemptFoodReveal(state) {
     revealFoodRow(state, nextRow);
 }
 
-function flushFoodRevealAttempts() {
-    foodRevealFrame = null;
+const scheduleFoodRevealAttempt = createRafScheduler(() => {
     foodRevealStates.forEach(attemptFoodReveal);
-}
-
-function scheduleFoodRevealAttempt() {
-    if (!foodRevealReady) return;
-    if (foodRevealFrame !== null) return;
-
-    foodRevealFrame = window.requestAnimationFrame(flushFoodRevealAttempts);
-}
+});
 
 if (foodRevealStates.length) {
     foodRevealStates.forEach(({ list }) => {
@@ -482,15 +478,7 @@ if (foodRevealStates.length) {
         }
 
         window.addEventListener("resize", scheduleFoodRevealAttempt);
-
-        window.requestAnimationFrame(() => {
-            foodRevealStates.forEach(({ list }) => {
-                list.classList.add("food-list--reveal-ready");
-            });
-
-            foodRevealReady = true;
-            scheduleFoodRevealAttempt();
-        });
+        scheduleFoodRevealAttempt();
     }
 }
 

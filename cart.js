@@ -11,8 +11,8 @@
         jablko_wytrawne: { name: "Jabłko", style: "Białe wytrawne", price: 4000 },
         aronia: { name: "Aronia", style: "Czerwone wytrawne", price: 4000 },
         borowka_amerykanska: { name: "Borówka amerykańska", style: "Czerwone półwytrawne", price: 5000 },
-        czerwona_porzeczka: { name: "Czerwona porzeczka", style: "Różowe słodkie", price: 4000 },
-        czarna_porzeczka: { name: "Czarna porzeczka", style: "Czerwone półsłodkie", price: 4500 },
+        czerwona_porzeczka: { name: "Czerwona porzeczka", style: "Różowe słodkie", price: 4000, temporarilyUnavailable: true },
+        czarna_porzeczka: { name: "Czarna porzeczka", style: "Czerwone półsłodkie", price: 4500, temporarilyUnavailable: true },
         wisnia_slodka: { name: "Wiśnia", style: "Czerwone słodkie", price: 4300 },
         wisnia_polwytrawna: { name: "Wiśnia", style: "Czerwone półwytrawne", price: 4300 },
         sliwka: { name: "Śliwka", style: "Czerwone słodkie", price: 4300 },
@@ -66,11 +66,12 @@
 
     function limitFor(id) {
         const offer = offers[id];
-        if (!offer?.available || offer.price === null) return 0;
+        if (wines[id].temporarilyUnavailable || !offer?.available || offer.price === null) return 0;
         return Math.min(maxQuantity, offer.stock ?? maxQuantity);
     }
 
     function availability(id, quantity = 0) {
+        if (wines[id].temporarilyUnavailable) return "chwilowo niedostępne";
         const offer = offers[id];
         if (catalogState === "loading") return "Sprawdzamy…";
         if (catalogState === "error") return "Brak danych. Odśwież stronę.";
@@ -85,7 +86,7 @@
     }
 
     function updateAvailability() {
-        if (!form || !catalogUrl) return;
+        if (!form) return;
         const id = form.dataset.product;
         const quantity = cart[id] || 0;
         const remaining = Math.max(0, limitFor(id) - quantity);
@@ -277,7 +278,7 @@
         row.querySelector(".cart-style").textContent = wines[id].style + (offer?.volume ? ` · ${offer.volume}\u00a0l` : "");
         row.querySelector(".cart-unit").textContent = offer?.price != null ? `${price(offer.price)} / szt.` : "";
         const status = row.querySelector(".cart-stock");
-        status.hidden = !catalogUrl || quantity < limit;
+        status.hidden = quantity < limit || (!catalogUrl && limit > 0);
         status.textContent = status.hidden ? "" : availability(id, quantity);
         row.querySelector("strong").textContent = quantity <= limit ? price(offer.price * quantity) : "—";
     }

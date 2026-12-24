@@ -29,12 +29,12 @@ html:has(script[data-catalog]:not([data-catalog=""])):not([data-catalog-state])
 }
 
 .purchase .unavailable,
-.product-price.unavailable,
 .cart-stock {
   color: var(--brand);
 }
 
 .product-price.unavailable {
+  color: #a3a3a3;
   font-size: 1.05rem;
   line-height: 1.35;
 }
@@ -205,10 +205,11 @@ html:has(.cart[open]) {
 
 .cart-item {
   --photo-width: clamp(4.5rem, 20vw, 5.75rem);
+  --photo-offset: 0.375rem;
   --spacing: 1.25rem;
   position: relative;
   display: grid;
-  grid-template-columns: calc(var(--photo-width) + 0.375rem) minmax(0, 1fr) auto;
+  grid-template-columns: calc(var(--photo-width) + var(--photo-offset)) minmax(0, 1fr) auto;
   gap: 0.85rem clamp(0.75rem, 3.5vw, 1.25rem);
   align-items: start;
   padding-block: var(--spacing);
@@ -231,7 +232,7 @@ html:has(.cart[open]) {
 .cart-photo img {
   display: block;
   height: 6.5rem;
-  filter: drop-shadow(2px 4px 3px #37130c26);
+  filter: contrast(0.8) brightness(1.13) drop-shadow(2px 4px 3px #37130c26);
 }
 
 .cart-name {
@@ -393,6 +394,12 @@ html:has(.cart[open]) {
 .cart-summary:has(.cart-order:not([hidden])) .cart-shop:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .cart-item {
+    --photo-offset: 0.875rem;
+  }
 }
 
 @media (max-width: 390px) {

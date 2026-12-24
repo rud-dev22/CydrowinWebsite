@@ -12,4 +12,3 @@ https://creativecommons.org/licenses/by-sa/4.0/
 
 Wersja do publikacji ma 1920 × 2560 px. Zachowano orientację i proporcje zdjęcia,
 zmniejszono rozdzielczość i zastosowano kompresję JPEG. Kadrowanie tła wykonuje CSS.
-W stopce karty znajdują się odnośniki do źródła i licencji.

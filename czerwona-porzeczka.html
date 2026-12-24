@@ -75,8 +75,8 @@
                     <h1 class="title" style="font-size: clamp(2.2rem, 13vw, 3.2rem)">Czerwona porzeczka</h1>
                     <h2 class="subtitle">Wino owocowe różowe słodkie</h2>
                     <p class="text">
-                        Aromatyczne wino o oryginalnej różowej barwie, ze zrównoważoną kwasowością, którą zawdzięczamy
-                        czerwonej porzeczce. W ustach świeże i orzeźwiające.
+                        Z&nbsp;czerwonej porzeczki robimy słodkie, różowe wino. Pachnie świeżymi owocami
+                        i&nbsp;ma ten lekko kwaskowy smak porzeczek prosto z&nbsp;krzaka.
                     </p>
                     <div class="product-specific-informations">
                         <div class="product-parameters">
@@ -94,19 +94,19 @@
                         </div>
                         <div class="purchase">
                             <p class="text">
-                                Dostępność: <span data-availability role="status">w magazynie</span>
+                                Dostępność: <span data-availability class="unavailable" role="status">chwilowo niedostępne</span>
                             </p>
                             <form class="add-to-cart" data-product="czerwona_porzeczka">
                                 <div class="counter">
-                                    <button class="operator decrement" type="button" aria-label="Zmniejsz liczbę butelek">
+                                    <button class="operator decrement" type="button" disabled aria-label="Zmniejsz liczbę butelek">
                                         <svg class="operator-icon" viewBox="0 0 32 32"
                                             xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
                                             stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                                             <path d="M2 16 L30 16" />
                                         </svg>
                                     </button>
-                                    <input class="number" type="number" value="1" min="1" step="1" inputmode="numeric" required aria-label="Liczba butelek">
-                                    <button class="operator increment" type="button" aria-label="Zwiększ liczbę butelek">
+                                    <input class="number" type="number" disabled value="1" min="1" step="1" inputmode="numeric" required aria-label="Liczba butelek">
+                                    <button class="operator increment" type="button" disabled aria-label="Zwiększ liczbę butelek">
                                         <svg class="operator-icon" viewBox="0 0 32 32"
                                             xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
                                             stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
@@ -114,7 +114,7 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <button class="add-button" type="submit"><strong>Dodaj do koszyka</strong></button>
+                                <button class="add-button" type="submit" disabled><strong>Dodaj do koszyka</strong></button>
                             </form>
                         </div>
                     </div>
