@@ -60,11 +60,6 @@ html:has(script[data-catalog]:not([data-catalog=""])):not([data-catalog-state])
   font-weight: 700;
 }
 
-.add-to-cart .number {
-  width: 3ch;
-  padding-inline: 0.25rem;
-}
-
 .header-basket:focus-visible,
 .add-to-cart :focus-visible,
 .cart :is(a, button, input):focus-visible {

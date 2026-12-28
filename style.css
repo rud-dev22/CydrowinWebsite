@@ -2302,7 +2302,6 @@ footer {
   position: absolute;
   top: 0;
   left: 50%;
-  z-index: 1;
   width: min(calc(100% + 4rem), 30rem);
   height: clamp(14rem, 34vw, 18.75rem);
   transform: translateX(-50%);
@@ -2339,6 +2338,11 @@ footer {
 
 .product>* {
   position: relative;
+}
+
+/* Keep both glows below the section gradient, with the bottle, shadow and text above it. */
+.product > :not(.product-thumbnail),
+.product-thumbnail > * {
   z-index: 3;
 }
 
@@ -2619,25 +2623,25 @@ footer {
 }
 
 .product-specific-informations {
+  container-type: inline-size;
   display: flex;
   justify-content: space-between;
+  column-gap: 2rem;
   margin: 0.5rem 0 0 0;
+}
 
-  /* border: solid orange; */
+.product-specific-informations .text {
+  font-size: clamp(1rem, 0.5rem + 1.6cqi, 1.1rem);
+  line-height: 1.75;
 }
 
 .product-parameters {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  max-width: 45%;
   justify-content: space-between;
   margin: 0;
-
-  /* border: solid red; */
-}
-
-.product-parameters .text {
-  line-height: 1.75;
-  font-size: 1.2rem;
 }
 
 .product-parameter:not([hidden]) {
@@ -2671,7 +2675,12 @@ footer {
 }
 
 .purchase .text {
-  font-size: 1.2rem;
+  text-align: center;
+}
+
+.purchase [data-availability] {
+  display: inline-block;
+  text-wrap: balance;
 }
 
 .purchase button {
@@ -2725,6 +2734,7 @@ footer {
 
 .counter {
   display: flex;
+  align-items: center;
   margin-bottom: 2rem;
   justify-content: center;
 }
@@ -2769,13 +2779,15 @@ input[type=number] {
 }
 
 .counter .number {
-  width: 1.8rem;
-  height: 2rem;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
   border-radius: 6px;
   border: 1px solid;
   border-color: #ddd;
   font-family: 'Kumbh Sans', sans-serif;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
   color: var(--text);
   background: white;
   text-align: center;
@@ -2794,13 +2806,6 @@ input[type=number] {
 @media (max-width: 1400px) {
   .product-specific-informations {
     margin: 1rem 0 0 0;
-  }
-
-  .product-specific-informations .product-parameters .text,
-  .product-specific-informations .purchase .text {
-    font-size: 1.1rem;
-
-    /* border: solid violet; */
   }
 
   .product-specific-informations .price {
@@ -2898,10 +2903,7 @@ input[type=number] {
 
   .product-specific-informations .product-parameters .text,
   .product-specific-informations .purchase .text {
-    font-size: 1.2rem;
     line-height: 2.2;
-
-    /* border: solid gray; */
   }
 }
 
@@ -2915,6 +2917,7 @@ input[type=number] {
 
   .product-specific-informations .product-parameters {
     align-items: center;
+    max-width: none;
   }
 }
 
@@ -2934,7 +2937,6 @@ input[type=number] {
   }
 
   .product-specific-informations .purchase .text {
-    text-align: center;
     margin-bottom: 2.5rem;
   }
 
@@ -2959,12 +2961,6 @@ input[type=number] {
 @media (max-width: 350px) {
   .product-page-content .subtitle {
     padding-inline: 0;
-  }
-
-  .product-specific-informations .product-parameters .text,
-  .product-specific-informations .purchase .text {
-    font-size: 1rem;
-    /* border: solid violet; */
   }
 
   .product-specific-informations .price {
@@ -3040,6 +3036,8 @@ input[type=number] {
 .food-image svg {
   width: min(100%, 4.875rem);
   height: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .food-image .apple-pie {
@@ -3058,8 +3056,6 @@ input[type=number] {
   stroke: currentColor;
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .food-name {
