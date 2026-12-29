@@ -34,7 +34,6 @@ html:has(script[data-catalog]:not([data-catalog=""])):not([data-catalog-state])
 }
 
 .product-price.unavailable {
-  color: #a3a3a3;
   font-size: 1.05rem;
   line-height: 1.35;
 }
