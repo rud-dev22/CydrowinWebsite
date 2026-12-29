@@ -2998,6 +2998,7 @@ input[type=number] {
 .food {
   display: grid;
   gap: 0.6rem;
+  justify-content: center;
   justify-items: center;
   min-width: 0;
   width: 100%;
