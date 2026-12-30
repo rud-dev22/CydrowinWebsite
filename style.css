@@ -2995,6 +2995,17 @@ input[type=number] {
   margin: 0 1rem 0 1rem;
 }
 
+@media (min-width: 1301px) {
+  .food-list--even-gaps {
+    grid-template-columns: repeat(5, min-content);
+    justify-content: space-around;
+  }
+
+  .food-list--even-gaps .food-image {
+    width: max(100%, 4.875rem);
+  }
+}
+
 .food {
   display: grid;
   gap: 0.6rem;
